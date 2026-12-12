@@ -25,8 +25,8 @@ const modelMap: Record<Slug, any> = {
   monitor: prisma.monitor,
 };
 
-export async function PUT(req: Request, { params }: { params: { slug: Slug; id: string } }) {
-  const { slug, id } = params;
+export async function PUT(req: Request, { params }: { params: Promise<{ slug: string; id: string }> }) {
+  const { slug, id } = (await params) as { slug: Slug; id: string };
 
   if (!slug || !id) {
     return NextResponse.json({ error: 'Missing slug or id in the request' }, { status: 400 });
@@ -140,13 +140,13 @@ const deleteFromS3 = async (fileName: string) => {
 
 
 // GET handler: Fetch data by slug and ID
-export async function GET(req: Request, { params }: { params: { slug: Slug; id: number } }) {
-  const { slug, id } = params;
+export async function GET(req: Request, { params }: { params: Promise<{ slug: string; id: string }> }) {
+  const { slug, id } = (await params) as { slug: Slug; id: string };
 
   const db = modelMap[slug];
   try {
     const record = await db.findFirst({
-      where: { id },
+      where: { id: parseInt(id) },
     });
 
     return NextResponse.json(record, { status: 200 });
@@ -159,8 +159,8 @@ export async function GET(req: Request, { params }: { params: { slug: Slug; id: 
 
 
 // DELETE handler: Delete data and associated file from S3
-export async function DELETE(req: Request, { params }: { params: { slug: Slug; id: string } }) {
-  const { slug, id } = params;
+export async function DELETE(req: Request, { params }: { params: Promise<{ slug: string; id: string }> }) {
+  const { slug, id } = (await params) as { slug: Slug; id: string };
 
   const db = modelMap[slug];
 

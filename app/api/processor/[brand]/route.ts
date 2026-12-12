@@ -2,9 +2,9 @@ import { NextResponse } from 'next/server';
 import { PrismaClient } from '@prisma/client';
 
 
-export async function GET(req: Request, { params }: { params: { brand: string } }) {
+export async function GET(req: Request, { params }: { params: Promise<{ brand: string }> }) {
   const prisma = new PrismaClient();
-  const { brand } = params;
+  const { brand } = await params;
   const allowedBrands = ['intel', 'amd'];
   if (!allowedBrands.includes(brand.toLowerCase())) {
     return NextResponse.json({ error: 'Invalid brand. Use intel or amd.' }, { status: 400 });

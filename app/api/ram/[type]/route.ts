@@ -2,9 +2,9 @@ import { NextResponse } from 'next/server';
 import { PrismaClient } from '@prisma/client';
 
 
-export async function GET(req: Request, { params }: { params: { type: string } }) {
+export async function GET(req: Request, { params }: { params: Promise<{ type: string }> }) {
   const prisma = new PrismaClient();
-  const { type } = params;
+  const { type } = await params;
  
   try {
     const ram = await prisma.ram.findMany({

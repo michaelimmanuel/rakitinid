@@ -23,8 +23,8 @@ const modelMap: Record<Slug, any> = {
   monitor: prisma.monitor,
 };
 
-export async function POST(req: Request, { params }: { params: { slug: Slug } }) {
-  const { slug } = params;
+export async function POST(req: Request, { params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = (await params) as { slug: Slug };
   const db = modelMap[slug];
 
   if (!db) {
@@ -90,8 +90,8 @@ export async function POST(req: Request, { params }: { params: { slug: Slug } })
 }
 
 
-export async function GET(req: Request, { params }: { params: { slug: Slug } }) {
-  const { slug } = params;
+export async function GET(req: Request, { params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = (await params) as { slug: Slug };
   const db = modelMap[slug];
 
   if (!db) {

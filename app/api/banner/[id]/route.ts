@@ -4,9 +4,9 @@ import { NextRequest } from "next/server";
 import { del } from "@vercel/blob";
 
 
-export async function DELETE(req: NextRequest,  { params }: { params: { id : string }}) {
+export async function DELETE(req: NextRequest,  { params }: { params: Promise<{ id : string }> }) {
     const prisma = new PrismaClient();
-    const id = params.id;
+    const id = (await params).id;
 
     try {
         // delete from blob

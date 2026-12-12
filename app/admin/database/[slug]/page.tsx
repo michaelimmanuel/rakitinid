@@ -1,5 +1,5 @@
 "use client";
-import { useState, useEffect } from "react";
+import { useState, useEffect, use } from "react";
 import axios from "axios";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Button } from "@/components/ui/button";
@@ -9,9 +9,7 @@ import EditPurchaseDialog from "./editPurchase";
 export const dynamic = 'force-dynamic'
 export const fetchCache = 'auto'
 interface PageProps {
-  params: {
-    slug: string;
-  };
+  params: Promise<{ slug: string }>;
 }
 
 type DataType = Record<string, any>;
@@ -22,7 +20,7 @@ export default function Page({ params }: PageProps) {
   const [currentItem, setCurrentItem] = useState<DataType | null>(null);
   const [modalHeader, setModalHeader] = useState(""); // State for modal header
   const [openModal, setOpenModal] = useState(0); // state for edit purchase price
-  const slug = params.slug;
+  const { slug } = use(params);
 
   const getData = (slug: string) => {
     // clear data

@@ -3,8 +3,8 @@ import { PrismaClient } from "@prisma/client";
 
 const prisma = new PrismaClient();
 
-export async function GET(req: Request, { params }: { params: { socket: string } }) {
-    const { socket } = params;
+export async function GET(req: Request, { params }: { params: Promise<{ socket: string }> }) {
+    const { socket } = await params;
     
     try{
         const motherboards = await prisma.motherboard.findMany({

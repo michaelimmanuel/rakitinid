@@ -2,10 +2,6 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
 
-    eslint: {
-        ignoreDuringBuilds: true,
-    },
-
     images: {
         // Serve images as-is so they don't count against Vercel's image optimization limit
         unoptimized: true,
@@ -32,10 +28,6 @@ const nextConfig = {
     },
 
     reactStrictMode: false,  // turn to false
-
-    experimental: {
-        missingSuspenseWithCSRBailout: false,
-    },
 
 }
 

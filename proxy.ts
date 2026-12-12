@@ -1,7 +1,7 @@
-// middleware.js
+// proxy.ts
 import { NextResponse } from 'next/server';
 
-export function middleware(req : any) {
+export function proxy(req : any) {
   const token = req.cookies.get('token');
   const url = req.nextUrl;
 
@@ -28,7 +28,7 @@ export function middleware(req : any) {
   return NextResponse.next();
 }
 
-// Apply middleware only to routes under /admin
+// Apply proxy only to routes under /admin
 export const config = {
   matcher: ['/admin/:path*'],
 };

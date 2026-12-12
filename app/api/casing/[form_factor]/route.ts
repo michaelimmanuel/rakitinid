@@ -3,9 +3,9 @@ import { PrismaClient } from '@prisma/client';
 
 // get casing by form factor
 
-export async function GET(req: Request, { params }: { params: { form_factor: string } }) {
+export async function GET(req: Request, { params }: { params: Promise<{ form_factor: string }> }) {
   const prisma = new PrismaClient();
-  const { form_factor } = params;
+  const { form_factor } = await params;
  
   try {
     const casings = await prisma.casing.findMany({

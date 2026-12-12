@@ -7,9 +7,9 @@ const prisma = new PrismaClient();
 
 // get id from the link
 
-export async function PUT(req: Request ,{ params }: { params: { id: string }}) {
+export async function PUT(req: Request ,{ params }: { params: Promise<{ id: string }> }) {
 
-    const { id } = params;
+    const { id } = await params;
 
     console.log(id)
 

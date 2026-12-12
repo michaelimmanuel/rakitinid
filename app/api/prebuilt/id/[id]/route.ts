@@ -20,8 +20,8 @@ async function del(filename: string) {
   }
 }
 
-export async function PUT(req: NextRequest, { params }: { params: { id: string } }) {
-    const { id } = params;
+export async function PUT(req: NextRequest, { params }: { params: Promise<{ id: string }> }) {
+    const { id } = await params;
     
     // get data from form
     const formData = await req.formData();
@@ -84,8 +84,8 @@ export async function PUT(req: NextRequest, { params }: { params: { id: string }
     return NextResponse.json(prebuilt, { status: 200 });
 }
 
-export async function DELETE(req: NextRequest, { params }: { params: { id: string } }) {
-  const { id } = params;
+export async function DELETE(req: NextRequest, { params }: { params: Promise<{ id: string }> }) {
+  const { id } = await params;
   
   const prebuilt = await prisma.prebuilt.findUnique({
     where: { id: parseInt(id) },
@@ -111,8 +111,8 @@ export async function DELETE(req: NextRequest, { params }: { params: { id: strin
   return NextResponse.json({ success: true }, { status: 200 });
 }
 
-export async function GET(req: NextRequest, { params }: { params: { id: string } }) {
-  const { id } = params;
+export async function GET(req: NextRequest, { params }: { params: Promise<{ id: string }> }) {
+  const { id } = await params;
   
   const prebuilt = await prisma.prebuilt.findUnique({
     where: { id: parseInt(id) },

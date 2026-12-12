@@ -14,9 +14,9 @@ export async function DELETE(req: any) {
   return NextResponse.json(service);
 }
 
-export async function GET(req: any,  { params }: { params: { id: string }}) {
+export async function GET(req: any,  { params }: { params: Promise<{ id: string }> }) {
 
-    const { id } = params;
+    const { id } = await params;
     
     const service = await prisma.service.findUnique({
         where: {
