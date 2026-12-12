@@ -1,3 +1,4 @@
+import { hideCost } from "@/lib/hide-cost";
 import { PrismaClient } from '@prisma/client';
 import { NextResponse } from 'next/server';
 import { S3Client, PutObjectCommand, DeleteObjectCommand} from '@aws-sdk/client-s3';
@@ -149,7 +150,7 @@ export async function GET(req: Request, { params }: { params: Promise<{ slug: st
       where: { id: parseInt(id) },
     });
 
-    return NextResponse.json(record, { status: 200 });
+    return NextResponse.json(await hideCost(record), { status: 200 });
   } catch (error: any) {
     return NextResponse.json({ error: error.message }, { status: 500 });
   } finally {

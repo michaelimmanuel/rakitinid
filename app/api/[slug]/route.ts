@@ -1,3 +1,4 @@
+import { hideCost } from "@/lib/hide-cost";
 import { NextResponse } from 'next/server';
 import { PrismaClient } from '@prisma/client';
 import { ObjectCannedACL, PutObjectCommand } from '@aws-sdk/client-s3';
@@ -115,7 +116,7 @@ export async function GET(req: Request, { params }: { params: Promise<{ slug: st
             SELECT * FROM ${slug} 
             ORDER BY CAST(capacity AS SIGNED) ASC
           `);
-          return NextResponse.json(data, { status: 200 });
+          return NextResponse.json(await hideCost(data), { status: 200 });
         } catch (error: any) {
           return NextResponse.json({ error: error.message }, { status: 500 });
         } finally {
@@ -129,7 +130,7 @@ export async function GET(req: Request, { params }: { params: Promise<{ slug: st
 
   try {
     const data = await db.findMany({ orderBy });
-    return NextResponse.json(data, { status: 200 });
+    return NextResponse.json(await hideCost(data), { status: 200 });
   } catch (error: any) {
     return NextResponse.json({ error: error.message }, { status: 500 });
   } finally {

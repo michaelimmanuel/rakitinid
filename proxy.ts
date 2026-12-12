@@ -1,34 +1,29 @@
-// proxy.ts
-import { NextResponse } from 'next/server';
+import { NextRequest, NextResponse } from 'next/server';
+import { isValidSessionToken } from '@/lib/auth';
 
-export function proxy(req : any) {
-  const token = req.cookies.get('token');
-  const url = req.nextUrl;
-
-  // Bypass redirection if the user is accessing /admin/login
-  if (url.pathname === '/admin/login') {
-    return NextResponse.next();
-  }
-
-  if (url.pathname === '/api/admin/login') {
-    return NextResponse.next();
-  }
-
-  // If no token is found and the path starts with /admin, redirect to /admin/login
-  if (!token && url.pathname.startsWith('/admin')) {
-    return NextResponse.redirect(new URL('/admin/login', req.url));
-  }
-
-  // // disallow put, post, delete requests if no token is found
-  // if (!token && (req.method === 'PUT' || req.method === 'POST' || req.method === 'DELETE')) {
-  //   return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
-  // }
-
-  // Allow access if the token is present or for other paths
-  return NextResponse.next();
+// API calls the public site makes without logging in.
+function isPublicApi(method: string, pathname: string) {
+  if (method === 'POST') return pathname === '/api/admin/login' || pathname === '/api/builds';
+  if (method !== 'GET' && method !== 'HEAD') return false;
+  // Builds (cost data), service invoices and the S3 debug route are admin-only even for reads.
+  return !/^\/api\/(builds|service|test-s3)(\/|$)/.test(pathname);
 }
 
-// Apply proxy only to routes under /admin
+export function proxy(req: NextRequest) {
+  const { pathname } = req.nextUrl;
+
+  if (isValidSessionToken(req.cookies.get('token')?.value)) return NextResponse.next();
+
+  if (pathname.startsWith('/api/')) {
+    return isPublicApi(req.method, pathname)
+      ? NextResponse.next()
+      : NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+  }
+
+  if (pathname === '/admin/login') return NextResponse.next();
+  return NextResponse.redirect(new URL('/admin/login', req.url));
+}
+
 export const config = {
-  matcher: ['/admin/:path*'],
+  matcher: ['/admin/:path*', '/api/:path*'],
 };

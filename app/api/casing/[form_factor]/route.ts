@@ -1,3 +1,4 @@
+import { hideCost } from "@/lib/hide-cost";
 import { NextResponse } from 'next/server';
 import { PrismaClient } from '@prisma/client';
 
@@ -14,7 +15,7 @@ export async function GET(req: Request, { params }: { params: Promise<{ form_fac
       },
     });
 
-    return NextResponse.json(casings, { status: 200 });
+    return NextResponse.json(await hideCost(casings), { status: 200 });
   } catch (error: any) {
     return NextResponse.json({ error: error.message }, { status: 500 });
   } finally {

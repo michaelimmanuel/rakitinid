@@ -1,3 +1,4 @@
+import { hideCost } from "@/lib/hide-cost";
 import { NextResponse } from 'next/server';
 import { PrismaClient } from '@prisma/client';
 import { ObjectCannedACL, PutObjectCommand } from '@aws-sdk/client-s3';
@@ -21,7 +22,7 @@ export async function GET(req: Request) {
       socket_type: processor.socket_type.name, // Replace socket_type_id with its name
     }));
 
-    return NextResponse.json(processedData, { status: 200 });
+    return NextResponse.json(await hideCost(processedData), { status: 200 });
   } catch (error: any) {
     console.error('Error fetching processors:', error);
     return NextResponse.json({ error: error.message }, { status: 500 });

@@ -1,20 +1,26 @@
 import { NextResponse } from 'next/server';
-import { redirect } from 'next/navigation'
-const user = "rakitinlah21";
-const pw = "rakitinlah99S";
+import { createSessionToken, safeEqual, SESSION_MAX_AGE } from '@/lib/auth';
 
-export async function POST(req : any) {
-  // Parse the request body
-  const { username, password } = await req.json();
+export async function POST(req: Request) {
+  const user = process.env.ADMIN_USERNAME;
+  const pw = process.env.ADMIN_PASSWORD;
+  if (!user || !pw) {
+    return NextResponse.json({ error: 'Admin login is not configured' }, { status: 500 });
+  }
 
-  // Check credentials
-  if (username === user && password === pw) {
+  const { username, password } = await req.json().catch(() => ({}));
+
+  if (typeof username === 'string' && typeof password === 'string' && safeEqual(username, user) && safeEqual(password, pw)) {
     const response = NextResponse.json({ message: 'Login successful' }, { status: 200 });
-    // Set a cookie using NextResponse's cookies API
-    response.cookies.set('token', 'admin', { maxAge: 60 * 60 * 24 * 7, path: '/' });
-    
+    response.cookies.set('token', createSessionToken(), {
+      maxAge: SESSION_MAX_AGE,
+      path: '/',
+      httpOnly: true,
+      secure: process.env.NODE_ENV === 'production',
+      sameSite: 'lax',
+    });
     return response;
   }
-  
+
   return NextResponse.json({ error: 'Invalid username or password' }, { status: 401 });
 }
