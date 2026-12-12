@@ -7,6 +7,8 @@ const nextConfig = {
     },
 
     images: {
+        // Serve images as-is so they don't count against Vercel's image optimization limit
+        unoptimized: true,
         remotePatterns: [
             {
                 protocol: 'https',
