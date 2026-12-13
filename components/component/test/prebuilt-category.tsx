@@ -40,7 +40,7 @@ const PrebuiltCategory = () => {
               alt=""
               fill
               sizes="(min-width: 768px) 50vw, 100vw"
-              className="object-cover transition-transform duration-[1.2s] ease-[cubic-bezier(0.2,0.8,0.2,1)] group-hover:scale-105 motion-reduce:transition-none"
+              className="object-cover transition-transform duration-1200 ease-expo group-hover:scale-105 motion-reduce:transition-none"
             />
             <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-rakitin-bg via-rakitin-bg/30 to-transparent" />
             <div className="relative p-6 lg:p-10">

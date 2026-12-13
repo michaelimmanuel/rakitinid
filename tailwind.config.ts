@@ -97,6 +97,9 @@ const config: Config = {
   		transitionTimingFunction: {
   			expo: 'cubic-bezier(0.16, 1, 0.3, 1)'
   		},
+  		transitionDuration: {
+  			'1200': '1200ms'
+  		},
   		keyframes: {
   			'accordion-down': {
   				from: {

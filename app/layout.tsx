@@ -25,7 +25,6 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className="scrollbar-hide dark">
-      <link rel="icon" href="/favicon.png" sizes="any" />
       <body
         className={`${inter.className} antialiased max-w-[1920px] mx-auto`}
       >

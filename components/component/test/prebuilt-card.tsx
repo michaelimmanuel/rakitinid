@@ -33,7 +33,7 @@ export default function PrebuildCard({
           alt={alt}
           fill
           sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
-          className="object-cover transition-transform duration-700 ease-[cubic-bezier(0.2,0.8,0.2,1)] group-hover:scale-105 motion-reduce:transition-none"
+          className="object-cover transition-transform duration-700 ease-expo group-hover:scale-105 motion-reduce:transition-none"
         />
       </div>
 

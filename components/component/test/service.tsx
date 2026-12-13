@@ -17,7 +17,7 @@ export default function Service() {
                             className="group relative grid items-center gap-2 overflow-hidden py-6 focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-rakitin-orange md:grid-cols-12 lg:py-8"
                         >
                             {/* orange fill wipes up from the baseline on hover */}
-                            <span aria-hidden="true" className="absolute inset-0 origin-bottom scale-y-0 bg-rakitin-orange transition-transform duration-500 ease-[cubic-bezier(0.2,0.8,0.2,1)] group-hover:scale-y-100 motion-reduce:transition-none" />
+                            <span aria-hidden="true" className="absolute inset-0 origin-bottom scale-y-0 bg-rakitin-orange transition-transform duration-500 ease-expo group-hover:scale-y-100 motion-reduce:transition-none" />
                             <span className="relative font-ttSquares text-5xl leading-none transition-[color,transform] duration-500 group-hover:translate-x-4 group-hover:text-rakitin-bg md:col-span-7 lg:text-8xl">
                                 {title}
                             </span>
