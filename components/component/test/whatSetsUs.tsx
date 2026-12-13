@@ -1,72 +1,27 @@
-import {
-    Accordion,
-    AccordionContent,
-    AccordionItem,
-    AccordionTrigger,
-  } from "@/components/ui/accordion"
-  
-  export default function WhatSetsUsApart() {
-    return (
-      <section className="w-full bg-[#8E8E93] py-12 text-white lg:px-20">
-        <div className="container px-4 md:px-6 mb-10 mt-28 mb-28">
-            <div className="flex-row lg:flex justify-between">
-                <h2 className="mb-8 text-3xl font-bold leading-tight tracking-tighter md:text-4xl">
-                    What Sets Us Apart
-                </h2>
-                <p className="w-full lg:w-1/3 lg:text-right font-light text-sm">Discover why thousands trust Rakitinlah.id for their PC needs expert craftsmanship, tailored solutions, and unmatched quality at affordable prices.</p>
+const points = [
+  { title: "Trusted by the community", text: "Thousands of customers have brought their builds, upgrades and repairs to us." },
+  { title: "Built by hand", text: "Every PC is assembled, cable-managed and tested by our own technicians." },
+  { title: "Premium components", text: "Quality parts chosen for performance and reliability, not just the spec sheet." },
+  { title: "Fair prices", text: "Builds matched to your budget, without cutting corners on the parts that matter." },
+]
+
+export default function WhatSetsUsApart() {
+  return (
+    <div className="bg-rakitin-orange text-rakitin-bg">
+      <div className="mx-auto max-w-[1600px] px-5 py-24 lg:px-10 lg:py-32">
+        <h2 className="sr-only">Why Rakitinlah.id</h2>
+        <p className="max-w-[16ch] font-ttSquares text-[11vw] leading-[0.9] tracking-tight lg:text-[6.5vw]">
+          Every PC built by hand, one at a time.
+        </p>
+        <dl className="mt-16 grid gap-x-10 gap-y-10 sm:grid-cols-2 lg:mt-24 lg:grid-cols-4">
+          {points.map((p) => (
+            <div key={p.title} className="border-t-2 border-rakitin-bg pt-5">
+              <dt className="text-xl font-semibold">{p.title}</dt>
+              <dd className="mt-2 leading-relaxed text-rakitin-bg/80">{p.text}</dd>
             </div>
-          <div className="flex flex-col mt-10 gap-8 md:flex-row md:justify-between">
-            {/* Left Column */}
-            <div className="flex-1">
-              <Accordion type="single" collapsible className="w-full">
-                <AccordionItem value="trusted" className="border-white/20">
-                  <AccordionTrigger className="text-xl font-semibold [&[data-state=open]>svg]:rotate-180 [&>svg]:text-white">
-                    Trusted by the Community
-                  </AccordionTrigger>
-                  <AccordionContent className="text-white/90">
-                    Join thousands of satisfied customers who trust Rakitinlah.id for their PC needs. Our reputation for
-                    quality and reliability speaks for itself.
-                  </AccordionContent>
-                </AccordionItem>
-                <AccordionItem value="craftsmanship" className="border-white/20">
-                  <AccordionTrigger className="text-xl font-semibold [&[data-state=open]>svg]:rotate-180 [&>svg]:text-white">
-                    Expert Craftsmanship
-                  </AccordionTrigger>
-                  <AccordionContent className="text-white/90">
-                    Our team of experts ensures every PC is built with precision and care, delivering superior performance
-                    and reliability.
-                  </AccordionContent>
-                </AccordionItem>
-              </Accordion>
-            </div>
-            
-            {/* Right Column */}
-            <div className="flex-1 ">
-              <Accordion type="single" collapsible className="w-full">
-                <AccordionItem value="discover" className="border-white/20">
-                  <AccordionTrigger className="text-xl font-semibold [&[data-state=open]>svg]:rotate-180 [&>svg]:text-white">
-                    Premium Components
-                  </AccordionTrigger>
-                  <AccordionContent className="text-white/90">
-                    Discover why thousands trust Rakitinlah.id for their PC needs expert craftsmanship,
-                    tailored solutions, and unmatched quality at affordable prices.
-                  </AccordionContent>
-                </AccordionItem>
-                <AccordionItem value="community" className="border-white/20">
-                  <AccordionTrigger className="text-xl font-semibold [&[data-state=open]>svg]:rotate-180 [&>svg]:text-white">
-                    Affordable Pricing
-                  </AccordionTrigger>
-                  <AccordionContent className="text-white/90">
-                    Get the best value for your money with competitive pricing. We offer solutions that match
-                    your budget without cutting corners on quality.
-                  </AccordionContent>
-                </AccordionItem>
-              </Accordion>
-            </div>
-          </div>
-        </div>
-      </section>
-    )
-  }
-  
-  
+          ))}
+        </dl>
+      </div>
+    </div>
+  )
+}

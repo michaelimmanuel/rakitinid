@@ -5,83 +5,65 @@ import Link from 'next/link'
 import { Menu, X } from 'lucide-react'
 import Image from 'next/image'
 
+const menuItems = [
+  { href: "/#prebuild", label: "Pre-built PCs" },
+  { href: "/#maintenance", label: "Maintenance" },
+  { href: "/#whatSetsUsApart", label: "Why us" },
+  { href: "/#contact", label: "Visit the store" },
+]
+
 export default function NavBar() {
   const [isOpen, setIsOpen] = useState(false)
 
-  const toggleMenu = () => {
-    setIsOpen(!isOpen)
-  }
-
-  const menuItems = [
-    { href: "#hero", label: "Home" },
-    { href: "#service", label: "Services" },
-    { href: "#prebuild", label: "Pre-built PCs" },
-    { href: "#whatSetsUsApart", label: "Why Choose Us" },
-    { href: "#pcBuilder", label: "PC Builder" },
-    { href: "#contact", label: "Contact Us" },
-  ]
-
   return (
-    <nav className="sticky w-full z-[9999] bg-black">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-around items-center h-16">
-          <div className="flex items-center justify-between">
-            <Link href="/">
-                <Image src="/rakitin-logo.png" alt="Rakitin Logo" width={180} height={180} />
-            </Link>
-            
-          </div>
-          <div className="flex flex-col">
-              <h1 className='text-xs'>Kamis - Selasa</h1>
-              <h1 className='text-xs'>11:00 - 20:00</h1>
-          </div>
-          <div className="hidden md:block w-5/4 ">
-            <div className="ml-10 flex items-baseline space-x-4 justify-end">
-              {menuItems.map((item) => (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  className="text-gray-300 hover:bg-gray-700 hover:text-white px-3 py-2 rounded-md text-sm font-medium"
-                >
-                  {item.label}
-                </Link>
-              ))}
-            </div>
-          </div>
-          <div className="md:hidden">
-            <button
-              onClick={toggleMenu}
-              className="inline-flex items-center justify-center p-2 rounded-md text-gray-400 hover:text-white hover:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-gray-800 focus:ring-white"
+    <nav className="sticky top-0 z-40 w-full border-b border-white/10 bg-rakitin-bg/85 backdrop-blur-md">
+      <div className="mx-auto flex h-16 max-w-[1600px] items-center justify-between gap-6 px-5 lg:px-10">
+        <Link href="/" className="shrink-0">
+          <Image src="/rakitin-logo.png" alt="Rakitinlah.id home" width={150} height={40} />
+        </Link>
+
+        <div className="hidden items-center gap-1 md:flex">
+          {menuItems.map((item) => (
+            <Link
+              key={item.href}
+              href={item.href}
+              className="rounded-md px-3 py-2 text-sm font-medium text-white/70 transition-colors hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-rakitin-orange"
             >
-              <span className="sr-only">Open main menu</span>
-              {isOpen ? (
-                <X className="block h-6 w-6" aria-hidden="true" />
-              ) : (
-                <Menu className="block h-6 w-6" aria-hidden="true" />
-              )}
-            </button>
-          </div>
+              {item.label}
+            </Link>
+          ))}
+          <Link
+            href="/#pcBuilder"
+            className="ml-3 rounded-full bg-rakitin-orange px-4 py-2 text-sm font-semibold text-rakitin-bg transition-colors hover:bg-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+          >
+            Build your PC
+          </Link>
         </div>
+
+        <button
+          onClick={() => setIsOpen(!isOpen)}
+          className="rounded-md p-2 text-white/80 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-rakitin-orange md:hidden"
+          aria-expanded={isOpen}
+        >
+          <span className="sr-only">{isOpen ? "Close menu" : "Open menu"}</span>
+          {isOpen ? <X className="h-6 w-6" aria-hidden="true" /> : <Menu className="h-6 w-6" aria-hidden="true" />}
+        </button>
       </div>
 
-      {/* Mobile menu, show/hide based on menu state */}
       {isOpen && (
-        <div className="md:hidden">
-          <div className="px-2 pt-2 pb-3 space-y-1 sm:px-3">
-            {menuItems.map((item) => (
-              <Link
-                key={item.href}
-                href={item.href}
-                className="text-gray-300 hover:bg-gray-700 hover:text-white block px-3 py-2 rounded-md text-base font-medium"
-                onClick={toggleMenu}
-              >
-                {item.label}
-              </Link>
-            ))}
-          </div>
+        <div className="space-y-1 border-t border-white/10 px-5 pb-4 pt-2 md:hidden">
+          {[...menuItems, { href: "/#pcBuilder", label: "Build your PC" }].map((item) => (
+            <Link
+              key={item.href}
+              href={item.href}
+              className="block rounded-md px-3 py-2 text-base font-medium text-white/80 hover:bg-white/5 hover:text-white"
+              onClick={() => setIsOpen(false)}
+            >
+              {item.label}
+            </Link>
+          ))}
         </div>
       )}
     </nav>
   )
 }
-

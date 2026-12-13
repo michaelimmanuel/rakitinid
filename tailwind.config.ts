@@ -10,9 +10,9 @@ const config: Config = {
   theme: {
   	colors: {
   		'rakitin': {
-  			'bg': '#05182a',
-  			'light-blue': '#2c5a73',
-  			'blue': '#0f435a',
+  			'bg': '#000000',
+  			'light-blue': '#3a3a3a',
+  			'blue': '#1c1c1c',
   			'orange': '#f47133'
   		},
   		'white': '#ffffff',
@@ -34,6 +34,7 @@ const config: Config = {
   	extend: {
 		fontFamily: {
 			ttSquares: ["TTSquares", "sans-serif"],
+			cond: ["var(--font-cond)", "sans-serif"],
 		  },
   		colors: {
   			background: 'hsl(var(--background))',
@@ -101,6 +102,14 @@ const config: Config = {
   					height: 'var(--radix-accordion-content-height)'
   				}
   			},
+  			fill: {
+  				from: { transform: 'scaleX(0)' },
+  				to: { transform: 'scaleX(1)' }
+  			},
+  			rise: {
+  				from: { transform: 'translateY(105%)' },
+  				to: { transform: 'translateY(0)' }
+  			},
   			'accordion-up': {
   				from: {
   					height: 'var(--radix-accordion-content-height)'
@@ -112,7 +121,9 @@ const config: Config = {
   		},
   		animation: {
   			'accordion-down': 'accordion-down 0.2s ease-out',
-  			'accordion-up': 'accordion-up 0.2s ease-out'
+  			'accordion-up': 'accordion-up 0.2s ease-out',
+  			fill: 'fill var(--slide-ms, 6000ms) linear both',
+  			rise: 'rise 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) both'
   		}
   	}
   },

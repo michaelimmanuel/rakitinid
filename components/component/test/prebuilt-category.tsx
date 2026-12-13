@@ -1,50 +1,60 @@
-"use client";
-import React from 'react'
-import PrebuildCard from "./prebuilt-card"
 import Image from 'next/image'
-import { Button } from '@/components/ui/button'
+import Link from 'next/link'
+
+const categories = [
+  {
+    href: '/GamingPc',
+    img: '/images/gaming.jpeg',
+    title: 'Gaming',
+    text: 'Smooth frame rates in the most demanding games, with headroom for editing and streaming.',
+    cta: 'Shop gaming PCs',
+  },
+  {
+    href: '/WorkstationPc',
+    img: '/images/office.jpeg',
+    title: 'Workstation',
+    text: 'For 4K rendering, 3D work, AI models and office machines that run all day.',
+    cta: 'Shop workstations',
+  },
+]
 
 const PrebuiltCategory = () => {
   return (
-    <div className='flex flex-col w-full bg-gradient-to-b from-rakitin-bg from-90% pb-36 to-[#8E8E93] text-[#f1f0e6] pb-10 px-10 pt-10 '>
+    <div className="border-t border-white/10 bg-rakitin-bg text-white">
+      <div className="mx-auto flex max-w-[1600px] flex-col justify-between gap-4 px-5 pb-12 pt-24 lg:flex-row lg:items-end lg:px-10 lg:pt-32">
+        <h2 className="font-ttSquares text-5xl leading-[0.9] lg:text-8xl">Ready<br />to ship</h2>
+        <p className="max-w-sm text-lg text-white/70">
+          Pre-built PCs we&apos;ve already assembled, cable-managed and stress-tested. Take one home today.
+        </p>
+      </div>
 
-        <div className="flex flex-col mb-20 ml-10">
-          <h1 className="text-3xl font-semibold text-left">Explore Our Prebuilt PC Collection</h1>
-          <p className="text-lg text-left font-light">High-performance, expertly crafted PCs</p>
-        </div>
-
-        <div className='w-full flex flex-col lg:flex-row justify-around gap-10'>
-          <div className='flex flex-col  p-10 w-full'>
-            <Image src={"/images/gaming.jpeg"} 
-              alt={"gaming pc"} width={350} height={350} className='mx-auto rounded-xl'/>
-            <h1 className="text-center font-bold text-3xl mt-10">Gaming/Editing PC</h1>
-            <p className='w-full text-justify overflow-hidden mt-6'>
-              Get the advantage and power through the most demanding games on the planet with buttery smooth frame rates with our top-of-the-line gaming PCs built to deliver unrivaled performance. We craft your dream gaming PC, down to the finest of details.
-            </p>
-            <Button className='bg-red text-white font-semibold mt-5  hover:text-black' onClick={
-              () => {
-                window.location.href = '/GamingPc';
-              }
-            }>Shop Our Gaming PC</Button>
-          </div>
-          <div className='flex flex-col p-10 w-full'>
-            <Image src={"/images/office.jpeg"} 
-
-              alt={"gaming pc"} width={350} height={350} className='mx-auto rounded-xl'/>
-            <h1 className="text-center font-bold text-3xl mt-10">Workstation PC</h1>
-            <p className='w-full text-justify overflow-hidden mt-6'>
-            Our workstations are custom made for your commercial or creator applications. Whether you are effortlessly rendering 4K videos, running AI models or tearing through 3D renders, our workstations are designed to offer reliable world class performance that goes the extra mile.
-            </p>
-          
-            <Button className='bg-red text-white font-semibold mt-5 hover:text-black' onClick={
-              () => {
-                window.location.href = '/WorkstationPc';
-              }
-            }>Shop Our Gaming PC</Button>
-     
-          </div>
-        </div>
-
+      <div className="grid gap-px bg-white/10 md:grid-cols-2">
+        {categories.map((c) => (
+          <Link
+            key={c.href}
+            href={c.href}
+            className="group relative flex h-[75vh] min-h-[480px] flex-col justify-end overflow-hidden bg-rakitin-bg text-white focus-visible:outline focus-visible:outline-4 focus-visible:-outline-offset-4 focus-visible:outline-rakitin-orange"
+          >
+            <Image
+              src={c.img}
+              alt=""
+              fill
+              sizes="(min-width: 768px) 50vw, 100vw"
+              className="object-cover transition-transform duration-[1.2s] ease-[cubic-bezier(0.2,0.8,0.2,1)] group-hover:scale-105 motion-reduce:transition-none"
+            />
+            <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-rakitin-bg via-rakitin-bg/30 to-transparent" />
+            <div className="relative p-6 lg:p-10">
+              <h3 className="font-ttSquares text-[14vw] leading-[0.85] md:text-[5.6vw] 2xl:text-[6rem]">{c.title}</h3>
+              <div className="mt-6 flex flex-col justify-between gap-5 border-t border-white/25 pt-5 lg:flex-row lg:items-center">
+                <p className="max-w-sm text-white/75">{c.text}</p>
+                <span className="shrink-0 self-start rounded-full bg-white px-5 py-2.5 font-semibold text-rakitin-bg transition-colors group-hover:bg-rakitin-orange lg:self-auto">
+                  {c.cta}
+                </span>
+              </div>
+            </div>
+          </Link>
+        ))}
+      </div>
     </div>
   )
 }

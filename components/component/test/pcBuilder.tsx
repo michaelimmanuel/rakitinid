@@ -4,227 +4,127 @@ import { useState } from "react";
 import { ItemDialog } from "./item-dialog";
 import { ConfirmationDialog } from "./confirmation-dialog";
 import CasingDialog from "./casing-dialog";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { set } from "react-hook-form";
+
+// Slot names are the keys sent to ItemDialog and the build request; don't rename them.
+const groups = [
+  { title: "Core parts", slots: ["Processor", "Motherboard", "GPU", "RAM", "PSU", "Casing", "Cooler"] },
+  { title: "Storage", slots: ["Storage 1", "Storage 2"] },
+  { title: "Fans", slots: ["Fan 1", "Fan 2", "Fan 3", "Fan 4"] },
+  { title: "Monitors", slots: ["Monitor 1", "Monitor 2"] },
+  { title: "Accessories", slots: ["Accessories 1", "Accessories 2", "Accessories 3", "Accessories 4", "Accessories 5"] },
+];
 
 export default function PcBuilder() {
   const [selectedItem, setSelectedItem] = useState<string | null>(null);
   const [selectedData, setSelectedData] = useState<{ [key: string]: { name: string; price: number; socket_type_id?: string } }>({});
   const [openDialog, setOpenDialog] = useState(false);
-  const [openCasingDialog, setOpenCasingDialog] = useState(false); // State to handle CasingDialog
-  const data = ["Processor", "Motherboard", "GPU", "RAM", "PSU", "Casing"];
-  const cooler =["Cooler"]
-  const storage = ["Storage 1", "Storage 2"];
-  const fans = ['Fan 1', 'Fan 2', 'Fan 3', 'Fan 4']
-  const accessories = ["Accessories 1", "Accessories 2", "Accessories 3", "Accessories 4", "Accessories 5"];
-  const monitor = ["Monitor 1", "Monitor 2"];
-
-  const handleItemClick = (item: string) => {
-    if (item === "Casing") {
-      setSelectedItem(item);
-      setOpenCasingDialog(true); // Open CasingDialog when Casing is clicked
-    } else {
-      
-        setSelectedItem(item); // Open ItemDialog for other items
-    }
-  };
-
-
-  const handleFanClick = (item: string) => {
-    if (item === "Casing") {
-      setSelectedItem("fan");
-      setOpenCasingDialog(true); // Open CasingDialog when Casing is clicked
-    } else {
-      setSelectedItem(item); // Open ItemDialog for other items
-    }
-  };
-  const handleStorageClick = (item: string) => {
-    if (item === "Casing") {
-      setSelectedItem("storage");
-      setOpenCasingDialog(true); // Open CasingDialog when Casing is clicked
-    } else {
-      setSelectedItem(item); // Open ItemDialog for other items
-    }
-  }
-
-  const handleMonitorClick = (item: string) => {
-    if (item === "Casing") {
-      setSelectedItem("monitor");
-      setOpenCasingDialog(true); // Open CasingDialog when Casing is clicked
-    } else {
-      setSelectedItem(item); // Open ItemDialog for other items
-    }
-
-  }
 
   const handleChildData = (item: { name: string; price: number; socket_type_id?: string }) => {
-    
     setSelectedData((prev) => ({
       ...prev,
-      [selectedItem || ""]: item, // Save selected item by type
+      [selectedItem || ""]: item,
     }));
-    console.log(selectedData);
-    setSelectedItem(null); // Close ItemDialog
-    setOpenCasingDialog(false); // Close CasingDialog if it was open
+    setSelectedItem(null);
   };
 
-  const handleBuildNow = () => {
-    console.log(selectedData);
-    setOpenDialog(true);
-  };
+  const chosen = Object.values(selectedData).filter((d) => d?.name);
+  const total = Object.values(selectedData).reduce((acc, curr) => acc + curr.price, 0);
 
   return (
-    <div className="bg-white h-auto mb-0">
-      <div className="bg-rakitin-bg w-full p-10 lg:p-20 ">
-        <h1 className="text-4xl text-white mt-28">Build Your Perfect PC</h1>
-        <p className="text-white font-light mt-2">
-          Customize your PC with top-quality components and watch your build come to life.
-        </p>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-10 mt-10">
-          {data.map((item, index) => (
-            <div key={index}>
-              <h1 className="text-xl font-bold mb-3">{item}</h1>
-              <div className="flex flex-row  h-auto rounded-lg text-black items-start p-3 border" >
-                <div className="bg-white flex w-full flex-col h-auto rounded-lg text-black items-start p-3" onClick={() => handleItemClick(item)}>
-                  <p className="text-gray w-full font-semibold">
-                    {selectedData[item]?.name && selectedData[item]?.name !== "" ? selectedData[item].name : `Select ${item}`}
-                  </p>
-                      {selectedData[item]?.price && selectedData[item].price !== 0 && (
-                      <p className="text-gray w-full text-sm">
-                        Price: Rp {selectedData[item].price.toLocaleString()}
-                      </p>
-                      )}
-                </div>
-              </div>
-            </div>
-          ))}
+    <div className="blueprint-grid border-t border-white/10">
+      <div className="mx-auto max-w-[1600px] px-5 py-24 lg:px-10 lg:py-32">
+        <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
+          <h2 className="font-ttSquares text-5xl leading-[0.9] lg:text-8xl">Build<br />your own</h2>
+          <p className="max-w-sm text-lg text-white/65">
+            Choose a processor first, and we&apos;ll only show motherboards that fit it. Send the list and we&apos;ll confirm
+            stock and price on WhatsApp.
+          </p>
+        </div>
 
-        {storage.map((item, index) => (
-          <div key={index}>
-          <h1 className="text-xl font-bold mb-3">{item}</h1>
-          <div className="flex flex-row  h-auto rounded-lg text-black items-start p-3 border" >
-            <div className="bg-white flex w-full flex-col h-auto rounded-lg text-black items-start p-3" onClick={() => handleStorageClick(item)}>
-              <p className="text-gray w-full font-semibold">
-              {selectedData[item]?.name && selectedData[item]?.name !== "" ? selectedData[item].name : `Select ${item}`}
-              </p>
-              {selectedData[item]?.price && selectedData[item].price !== 0 && (
-                <p className="text-gray w-full text-sm">
-                  Price: Rp {selectedData[item].price.toLocaleString()}
-                </p>
+        <div className="mt-12 grid gap-10 lg:grid-cols-12">
+          <div className="space-y-10 lg:col-span-8">
+            {groups.map((group) => (
+              <fieldset key={group.title}>
+                <legend className="mb-3 font-cond text-lg text-white/55">{group.title}</legend>
+                <div className="grid gap-2 sm:grid-cols-2">
+                  {group.slots.map((item) => {
+                    const picked = selectedData[item];
+                    return (
+                      <button
+                        key={item}
+                        type="button"
+                        onClick={() => setSelectedItem(item)}
+                        className={`flex min-h-[72px] flex-col items-start justify-center rounded-lg border px-4 py-3 text-left transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rakitin-orange ${
+                          picked?.name
+                            ? "border-rakitin-orange/60 bg-rakitin-orange/10 hover:border-rakitin-orange"
+                            : "border-dashed border-white/20 hover:border-white/50 hover:bg-white/5"
+                        }`}
+                      >
+                        <span className="text-xs text-white/50">{item}</span>
+                        <span className="mt-0.5 font-medium">{picked?.name || `Choose ${item}`}</span>
+                        {picked?.price ? (
+                          <span className="text-sm text-white/70">Rp {picked.price.toLocaleString("id-ID")}</span>
+                        ) : null}
+                      </button>
+                    );
+                  })}
+                </div>
+              </fieldset>
+            ))}
+          </div>
+
+          <aside className="lg:col-span-4">
+            <div className="rounded-2xl border border-white/10 bg-rakitin-bg p-6 lg:sticky lg:top-24">
+              <h3 className="text-lg font-semibold">Your build</h3>
+              {chosen.length === 0 ? (
+                <p className="mt-3 text-sm text-white/60">No parts yet. Start with a processor.</p>
+              ) : (
+                <ul className="mt-4 max-h-72 space-y-2 overflow-y-auto pr-1 text-sm">
+                  {chosen.map((d, i) => (
+                    <li key={i} className="flex justify-between gap-3">
+                      <span className="text-white/80">{d.name}</span>
+                      <span className="shrink-0 tabular-nums text-white/60">{d.price.toLocaleString("id-ID")}</span>
+                    </li>
+                  ))}
+                </ul>
               )}
-            </div>
-          </div>
-        </div>
-        ))}
-
-        {cooler.map((item, index) => (
-          <div key={index}>
-          <h1 className="text-xl font-bold mb-3">{item}</h1>
-          <div className="flex flex-row  h-auto rounded-lg text-black items-start p-3 border" >
-            <div className="bg-white flex w-full flex-col h-auto rounded-lg text-black items-start p-3" onClick={() => handleItemClick(item)}>
-              <p className="text-gray w-full font-semibold">
-              {selectedData[item]?.name && selectedData[item]?.name !== "" ? selectedData[item].name : `Select ${item}`}
-              </p>
-                {selectedData[item]?.price && selectedData[item].price !== 0 && (
-                <p className="text-gray w-full text-sm">
-                  Price: Rp {selectedData[item].price.toLocaleString()}
-                </p>
-                )}
-            </div>
-          </div>
-        </div>
-        ))}
-
-        {fans.map((item, index) => (
-            <div key={index}>
-              <h1 className="text-xl font-bold mb-3">{item}</h1>
-              <div className="flex flex-row  h-auto rounded-lg text-black items-start p-3 border" >
-                <div className="bg-white flex w-full flex-col h-auto rounded-lg text-black items-start p-3" onClick={() => handleFanClick(item)}>
-                  <p className="text-gray w-full font-semibold">
-                  {selectedData[item]?.name && selectedData[item]?.name !== "" ? selectedData[item].name : `Select ${item}`}
-                  </p>
-                  {selectedData[item]?.price && selectedData[item].price !== 0 && (
-                    <p className="text-gray w-full text-sm">
-                      Price: Rp {selectedData[item].price.toLocaleString()}
-                    </p>
-                  )}
+              <div className="mt-6 border-t border-white/10 pt-4">
+                <div className="flex items-baseline justify-between">
+                  <span className="text-white/60">Total</span>
+                  <span className="font-ttSquares text-2xl tabular-nums">Rp {total.toLocaleString("id-ID")}</span>
                 </div>
+                <p className="mt-1 text-xs text-white/50">Includes Windows 11 Pro, pre-installed.</p>
               </div>
+              <button
+                type="button"
+                onClick={() => setOpenDialog(true)}
+                className="mt-6 w-full rounded-full bg-rakitin-orange px-5 py-3 font-semibold text-rakitin-bg transition-colors hover:bg-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+              >
+                Build now
+              </button>
             </div>
-          ))}
-
-          {accessories.map((item, index) => (
-            <div key={index}>
-              <h1 className="text-xl font-bold mb-3">{item}</h1>
-              <div className="flex flex-row  h-auto rounded-lg text-black items-start p-3 border" >
-                <div className="bg-white flex w-full flex-col h-auto rounded-lg text-black items-start p-3" onClick={() => handleItemClick(item)}>
-                  <p className="text-gray w-full font-semibold">
-                  {selectedData[item]?.name && selectedData[item]?.name !== "" ? selectedData[item].name : `Select ${item}`}
-                  </p>
-                  {selectedData[item]?.price && selectedData[item].price !== 0 && (
-                    <p className="text-gray w-full text-sm">
-                      Price: Rp {selectedData[item].price.toLocaleString()}
-                    </p>
-                  )}
-                </div>
-              </div>
-            </div>
-          ))}
-
-          {monitor.map((item, index) => (
-            <div key={index}>
-              <h1 className="text-xl font-bold mb-3">{item}</h1>
-              <div className="flex flex-row  h-auto rounded-lg text-black items-start p-3 border" >
-                <div className="bg-white flex w-full flex-col h-auto rounded-lg text-black items-start p-3" onClick={() => handleMonitorClick(item)}>
-                  <p className="text-gray w-full font-semibold">
-                  {selectedData[item]?.name && selectedData[item]?.name !== "" ? selectedData[item].name : `Select ${item}`}
-                  </p>
-                  {selectedData[item]?.price && selectedData[item].price !== 0 && (
-                    <p className="text-gray w-full text-sm">
-                      Price: Rp {selectedData[item].price.toLocaleString()}
-                    </p>
-                  )}
-                </div>
-              </div>
-            </div>
-          ))}
-        </div>
-
-        <div className="flex flex-col items-center mt-10 mb-28  ">
-          <h1 className="text-xl font-bold mb-1">
-            Total : Rp {Object.values(selectedData).reduce((acc, curr) => acc + curr.price, 0).toLocaleString()}
-          </h1>
-          <h1 className="text-sm font-light mb-3">
-            - Include Windows 11 Pro Pre-Installed -
-          </h1>
-          <button
-            className="bg-rakitin-orange text-white p-2 rounded-md w-content"
-            onClick={handleBuildNow}
-          >
-            Build Now
-          </button>
+          </aside>
         </div>
       </div>
 
-      {/* Item Dialog */}
+      {/* Casing gets a photo grid; every other slot uses the list picker */}
       <ItemDialog
-        isOpen={!!selectedItem}
+        isOpen={!!selectedItem && selectedItem !== "Casing"}
         onClose={() => setSelectedItem(null)}
         itemName={selectedItem || ""}
         sendDataToParent={handleChildData}
         socketId={selectedData["Processor"]?.socket_type_id}
+        selected={selectedItem ? selectedData[selectedItem]?.name : undefined}
+        onRequestSlot={setSelectedItem}
       />
 
-      {/* Casing Dialog */}
       <CasingDialog
-        isOpen={openCasingDialog}
-        onClose={() => setOpenCasingDialog(false)}
+        isOpen={selectedItem === "Casing"}
+        onClose={() => setSelectedItem(null)}
         sendDataToParent={handleChildData}
-        itemName="Casing"
+        selected={selectedData.Casing?.name}
       />
 
-      {/* Confirmation Dialog */}
       <ConfirmationDialog
         isOpen={openDialog}
         onClose={() => setOpenDialog(false)}

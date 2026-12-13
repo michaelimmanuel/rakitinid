@@ -1,16 +1,18 @@
-import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
-import { Button } from "@/components/ui/button";
+import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 import Image from "next/image";
+import { FaWhatsapp } from "react-icons/fa";
+import { dialogShell, primaryBtn } from "@/components/component/test/item-dialog";
+import { parseItems, rp } from "@/components/component/test/prebuilt-card";
 
-interface PrebuiltItem {
-    isOpen: boolean;
-    onClose: () => void;
-    item: {
-        coverImage: string;
-        name: string;
-        price: number;
-        description: string;
-    } | null;
+export interface PrebuiltItem {
+    id: number;
+    coverImage: string | null;
+    name: string;
+    subtitle?: string | null;
+    price: number;
+    discountPrice?: number;
+    description: string;
+    items: unknown;
 }
 
 const contactWa = (name: string) => {
@@ -19,45 +21,40 @@ const contactWa = (name: string) => {
     window.open(url, "_blank");
 };
 
-
-export default function PrebuiltDetails({ isOpen, onClose, item }: PrebuiltItem) {
+export default function PrebuiltDetails({ isOpen, onClose, item }: { isOpen: boolean; onClose: () => void; item: PrebuiltItem | null }) {
     return (
         <Dialog open={isOpen} onOpenChange={onClose}>
-            <DialogContent className="max-w-3xl w-full p-6 rounded-lg bg-rakitin-bg text-white">
-                {item ? (
-                    <div className="flex flex-col md:flex-row gap-6">
-                        {/* Left Side: Image */}
-                        <div className="w-full md:w-1/2 flex justify-center">
-                            <Image
-                                src={item.coverImage}
-                                alt={item.name}
-                                width={300}
-                                height={300}
-                                className="rounded-lg object-cover"
-                            />
+            <DialogContent className={`${dialogShell} max-w-4xl`}>
+                {item && (
+                    <div className="grid min-h-0 overflow-y-auto md:grid-cols-2">
+                        <div className="relative aspect-square bg-rakitin-blue">
+                            <Image src={item.coverImage || "/images/fallback-img.png"} alt={item.name} fill sizes="(min-width: 768px) 450px, 100vw" className="object-cover" />
                         </div>
 
-                        {/* Right Side: Details */}
-                        <div className="w-full md:w-1/2 flex flex-col justify-between">
-                            <div>
-                                <DialogHeader>
-                                    <DialogTitle className="text-2xl font-bold flex justify-between items-center">
-                                        <span>{item.name}</span>
-                                        <span className="text-lg font-semibold text-green-600">
-                                            Rp. {item.price.toLocaleString()}
-                                        </span>
-                                    </DialogTitle>
-                                </DialogHeader>
-                                <p className="text-gray-400 mt-4">{item.description}</p>
+                        <div className="flex flex-col p-6 md:p-8">
+                            <DialogTitle className="pr-8 font-ttSquares text-3xl font-normal leading-tight md:text-4xl">{item.name}</DialogTitle>
+                            <DialogDescription className="mt-1 text-white/60">{item.subtitle || "Ready to ship"}</DialogDescription>
+
+                            <div className="mt-5 flex items-baseline gap-3">
+                                <span className="text-3xl font-semibold text-rakitin-orange">{rp(item.price)}</span>
+                                {!!item.discountPrice && <span className="text-white/45 line-through">{rp(item.discountPrice)}</span>}
                             </div>
 
-                            <Button className="mt-6 w-full bg-rakitin-orange hover:bg-blue-700 text-white font-semibold py-2 rounded-lg" onClick={ () => contactWa(item.name)}>
-                                Buy Now
-                            </Button>
+                            {parseItems(item.items).length > 0 && (
+                                <ul className="mt-6 divide-y divide-white/10 border-y border-white/10 text-sm text-white/80">
+                                    {parseItems(item.items).map((part, i) => <li key={i} className="py-2">{part}</li>)}
+                                </ul>
+                            )}
+
+                            {item.description && <p className="mt-6 whitespace-pre-line leading-relaxed text-white/70">{item.description}</p>}
+
+                            <button type="button" onClick={() => contactWa(item.name)} className={`${primaryBtn} mt-8 flex items-center justify-center gap-2`}>
+                                <FaWhatsapp aria-hidden="true" className="h-5 w-5" />
+                                Order on WhatsApp
+                            </button>
+                            <p className="mt-3 text-center text-sm text-white/50">We&apos;ll reply in the chat to confirm stock.</p>
                         </div>
                     </div>
-                ) : (
-                    <p className="text-center text-gray-600">Loading...</p>
                 )}
             </DialogContent>
         </Dialog>
