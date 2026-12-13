@@ -178,7 +178,7 @@ export default function Advisor() {
                             <p className="mt-1">{d}</p>
                         </li>
                     ))}
-                    <li className="text-sm text-white/45">Stock and final prices are confirmed on WhatsApp. Chats are processed by OpenAI.</li>
+                    <li className="text-sm text-white/45">Stock and final prices are confirmed on WhatsApp. Chats are processed by a third-party AI service.</li>
                 </ul>
             </div>
         </div>
