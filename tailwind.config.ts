@@ -10,7 +10,7 @@ const config: Config = {
   theme: {
   	colors: {
   		'rakitin': {
-  			'bg': '#000000',
+  			'bg': '#0c0b0a',
   			'light-blue': '#3a3a3a',
   			'blue': '#1c1c1c',
   			'orange': '#f47133'
@@ -35,6 +35,7 @@ const config: Config = {
 		fontFamily: {
 			ttSquares: ["TTSquares", "sans-serif"],
 			cond: ["var(--font-cond)", "sans-serif"],
+			mono: ["var(--font-mono)", "ui-monospace", "monospace"],
 		  },
   		colors: {
   			background: 'hsl(var(--background))',
@@ -92,6 +93,9 @@ const config: Config = {
   			lg: 'var(--radius)',
   			md: 'calc(var(--radius) - 2px)',
   			sm: 'calc(var(--radius) - 4px)'
+  		},
+  		transitionTimingFunction: {
+  			expo: 'cubic-bezier(0.16, 1, 0.3, 1)'
   		},
   		keyframes: {
   			'accordion-down': {
