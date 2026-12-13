@@ -3,7 +3,7 @@ import { isValidSessionToken } from '@/lib/auth';
 
 // API calls the public site makes without logging in.
 function isPublicApi(method: string, pathname: string) {
-  if (method === 'POST') return pathname === '/api/admin/login' || pathname === '/api/builds';
+  if (method === 'POST') return pathname === '/api/admin/login' || pathname === '/api/builds' || pathname === '/api/advisor';
   if (method !== 'GET' && method !== 'HEAD') return false;
   // Builds (cost data), service invoices and the S3 debug route are admin-only even for reads.
   return !/^\/api\/(builds|service|test-s3)(\/|$)/.test(pathname);

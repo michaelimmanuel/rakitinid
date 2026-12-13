@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { ItemDialog } from "./item-dialog";
 import { ConfirmationDialog } from "./confirmation-dialog";
 import CasingDialog from "./casing-dialog";
@@ -18,6 +18,13 @@ export default function PcBuilder() {
   const [selectedItem, setSelectedItem] = useState<string | null>(null);
   const [selectedData, setSelectedData] = useState<{ [key: string]: { name: string; price: number; socket_type_id?: string } }>({});
   const [openDialog, setOpenDialog] = useState(false);
+
+  // the PC advisor (landing v2) hands over a whole build, keyed by the same slot names
+  useEffect(() => {
+    const load = (e: Event) => setSelectedData((e as CustomEvent).detail);
+    window.addEventListener("advisor:load", load);
+    return () => window.removeEventListener("advisor:load", load);
+  }, []);
 
   const handleChildData = (item: { name: string; price: number; socket_type_id?: string }) => {
     setSelectedData((prev) => ({

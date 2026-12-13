@@ -103,6 +103,9 @@ export default function Hero() {
                                     Ready to ship
                                 </a>
                             </div>
+                            <a href="#advisor" className="mt-5 inline-block rounded text-sm text-white/60 underline-offset-4 hover:text-white hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-rakitin-orange">
+                                Not sure what to buy? Tell our advisor your budget →
+                            </a>
                         </div>
 
                         {/* one part at a time while scrolling; screen readers and reduced motion get the full list below */}

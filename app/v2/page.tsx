@@ -6,6 +6,7 @@ import Hero from "@/components/landing-v2/hero";
 import Promo from "@/components/landing-v2/promo";
 import Services from "@/components/landing-v2/services";
 import ReadyToShip from "@/components/landing-v2/ready-to-ship";
+import Advisor from "@/components/landing-v2/advisor";
 import PcBuilder from "@/components/component/test/pcBuilder";
 import Maintenence from "@/components/component/test/maintenence";
 import WhatSetsUsApart from "@/components/component/test/whatSetsUs";
@@ -33,6 +34,9 @@ export default function Page() {
             </section>
             <section id="prebuild" className="scroll-mt-16">
                 <ReadyToShip />
+            </section>
+            <section id="advisor" className="scroll-mt-16 border-t border-white/10">
+                <Advisor />
             </section>
             <section id="pcBuilder" className="scroll-mt-16">
                 <PcBuilder />
