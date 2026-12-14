@@ -7,7 +7,7 @@ import CasingDialog from "./casing-dialog";
 
 // Slot names are the keys sent to ItemDialog and the build request; don't rename them.
 const groups = [
-  { title: "Core parts", slots: ["Processor", "Motherboard", "GPU", "RAM", "PSU", "Casing", "Cooler"] },
+  { title: "Core parts", slots: ["Processor", "Motherboard", "GPU", "RAM", "RAM 2", "PSU", "Casing", "Cooler"] },
   { title: "Storage", slots: ["Storage 1", "Storage 2"] },
   { title: "Fans", slots: ["Fan 1", "Fan 2", "Fan 3", "Fan 4"] },
   { title: "Monitors", slots: ["Monitor 1", "Monitor 2"] },

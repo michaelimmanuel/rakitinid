@@ -151,6 +151,7 @@ const endpointFor = (name: string, socketId?: string | null) => {
   if (/^fan/i.test(name)) return "/api/fan";
   if (/^accessories/i.test(name)) return "/api/accessories";
   if (/^storage/i.test(name)) return "/api/storage";
+  if (/^ram/i.test(name)) return "/api/ram";
   if (/^monitor/i.test(name)) return "/api/monitor";
   return `/api/${name.toLowerCase()}`;
 };

@@ -137,6 +137,7 @@ model build {
   motherboard   String?
   processor     String?
   ram           String?
+  ram2          String?
   gpu           String?
   storage1       String?
   storage2       String?
@@ -158,6 +159,7 @@ model build {
   motherboardPrice Float?
   processorPrice Float?
   ramPrice       Float?
+  ram2Price      Float?
   gpuPrice       Float?
   storage1Price   Float?
   storage2Price   Float?

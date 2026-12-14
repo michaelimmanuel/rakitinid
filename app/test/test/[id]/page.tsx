@@ -25,6 +25,7 @@ const InvoicePage = () => {
           formatItem(`Motherboard: ${data.motherboard}`, 1, data.motherboardPrice),
           formatItem(`Processor: ${data.processor}`, 1, data.processorPrice),
           formatItem(`RAM: ${data.ram}`, 1, data.ramPrice),
+          formatItem(`RAM 2: ${data.ram2}`, 1, data.ram2Price),
           formatItem(`GPU: ${data.gpu}`, 1, data.gpuPrice),
           formatItem(`Storage 1: ${data.storage1}`, 1, data.storage1Price),
           formatItem(`Storage 2: ${data.storage2}`, 1, data.storage2Price),

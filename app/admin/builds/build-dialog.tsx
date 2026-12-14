@@ -28,7 +28,7 @@ export function BuildDialog({ isOpen, onClose, id }: ItemDialogProps) {
     const getItemName = (item: string) => {
         if(selectedData[item]?.name) {
             return selectedData[item].name;
-        } else if(initialData[`${item.toLowerCase()}Price`]) {
+        } else if(initialData[`${item.toLowerCase().replace(/\s/g, '')}Price`]) {
             return initialData[`${item}`];
         } else {
             return `Select ${item}`;
@@ -39,7 +39,7 @@ export function BuildDialog({ isOpen, onClose, id }: ItemDialogProps) {
         if(selectedData[item]?.price) {
             return selectedData[item].price;
         } else if(initialData[`${item.toLowerCase().replace(/\s/g, '')}Price`]) {
-            return initialData[`${item.toLowerCase()}Price`];
+            return initialData[`${item.toLowerCase().replace(/\s/g, '')}Price`];
         } else {
             return 0;
         }
@@ -61,7 +61,7 @@ export function BuildDialog({ isOpen, onClose, id }: ItemDialogProps) {
         return itemsTotal + servicesTotal;
     };
 
-    const data = ["Processor", "Motherboard", "GPU", "RAM", "PSU", "Casing", "Cooler"];
+    const data = ["Processor", "Motherboard", "GPU", "RAM", "RAM 2", "PSU", "Casing", "Cooler"];
     const storage = ["Storage 1", "Storage 2"];
     const fans = ['Fan 1', 'Fan 2', 'Fan 3', 'Fan 4']
     const accessories = ["Accessories 1", "Accessories 2", "Accessories 3", "Accessories 4", "Accessories 5"];
@@ -83,6 +83,7 @@ export function BuildDialog({ isOpen, onClose, id }: ItemDialogProps) {
                     "Motherboard": response.data.motherboard,
                     "GPU": response.data.gpu,
                     "RAM": response.data.ram,
+                    "RAM 2": response.data.ram2,
                     "storage1": response.data.storage1,
                     "storage2": response.data.storage2,
                     "PSU": response.data.psu,
@@ -91,6 +92,7 @@ export function BuildDialog({ isOpen, onClose, id }: ItemDialogProps) {
                     "motherboardPrice": response.data.motherboardPrice,
                     "gpuPrice": response.data.gpuPrice,
                     "ramPrice": response.data.ramPrice,
+                    "ram2Price": response.data.ram2Price,
                     "storage1Price": response.data.storage1Price,
                     "storage2Price": response.data.storage2Price,
                     "psuPrice": response.data.psuPrice,
@@ -147,8 +149,9 @@ export function BuildDialog({ isOpen, onClose, id }: ItemDialogProps) {
         const keys = Object.keys(selectedData);
         const payload: { [key: string]: any } = {}
         keys.map((key) => {
-            payload[key.toLowerCase()] = selectedData[key].name;
-            payload[`${key.toLowerCase()}Price`] = selectedData[key].price;
+            const col = key.toLowerCase().replace(/\s/g, '');
+            payload[col] = selectedData[key].name;
+            payload[`${col}Price`] = selectedData[key].price;
         })
 
         if(fields.length > 0) {

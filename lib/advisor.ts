@@ -10,7 +10,7 @@ type PartType = (typeof PART_TYPES)[number];
 
 // Builder slot names (keys of PcBuilder's state and the build request) -> part table.
 export const SLOT_TYPE: Record<string, PartType> = {
-    Processor: "processor", Motherboard: "motherboard", GPU: "gpu", RAM: "ram", PSU: "psu", Casing: "casing", Cooler: "cooler",
+    Processor: "processor", Motherboard: "motherboard", GPU: "gpu", RAM: "ram", "RAM 2": "ram", PSU: "psu", Casing: "casing", Cooler: "cooler",
     "Storage 1": "storage", "Storage 2": "storage",
     "Fan 1": "fan", "Fan 2": "fan", "Fan 3": "fan", "Fan 4": "fan",
     "Monitor 1": "monitor", "Monitor 2": "monitor",
@@ -203,12 +203,15 @@ export async function checkBuild(db: PrismaClient, a: { title: string; budget: n
     }
     for (const s of REQUIRED_SLOTS) if (!bySlot.has(s) && !problems.some((p) => p.startsWith(s))) problems.push(`Missing ${s}`);
 
-    const cpu = bySlot.get("Processor"), board = bySlot.get("Motherboard"), ram = bySlot.get("RAM"), box = bySlot.get("Casing"), psu = bySlot.get("PSU");
+    const cpu = bySlot.get("Processor"), board = bySlot.get("Motherboard"), box = bySlot.get("Casing"), psu = bySlot.get("PSU");
     const socket = (r: Row) => r.socket_type as { id: number; name: string };
     if (cpu && board && socket(cpu).id !== socket(board).id)
         problems.push(`Processor socket ${socket(cpu).name} doesn't match motherboard socket ${socket(board).name}`);
-    if (ram && board && ram.memory_type !== board.supported_memory_type)
-        problems.push(`RAM is ${ram.memory_type} but the motherboard takes ${board.supported_memory_type}`);
+    for (const slot of ["RAM", "RAM 2"]) {
+        const ram = bySlot.get(slot);
+        if (ram && board && ram.memory_type !== board.supported_memory_type)
+            problems.push(`${slot} is ${ram.memory_type} but the motherboard takes ${board.supported_memory_type}`);
+    }
     if (box && board && !caseFits(String(box.form_factor), String(board.form_factor)))
         problems.push(`A ${box.form_factor} case doesn't fit a ${board.form_factor} motherboard`);
     // shortcut: no power-draw data in the catalog, so this is a rule of thumb; add GPU/CPU TDP columns for a real check
