@@ -8,7 +8,7 @@ export const maxDuration = 60;
 
 const prisma = new PrismaClient();
 const MODEL = "gpt-6-luna";
-const MAX_STEPS = 8; // model calls per customer message, so a confused tool loop can't run up the bill
+const MAX_STEPS = 10; // model calls per customer message, so a confused tool loop can't run up the bill
 const MAX_MESSAGE = 1000;
 
 // shortcut: per-instance memory, so limits reset on cold starts and aren't shared between instances;
@@ -48,6 +48,8 @@ export async function POST(req: Request) {
                 model: MODEL,
                 instructions: INSTRUCTIONS,
                 tools,
+                // last step: no more tools, so the model has to answer (and a build that already passed still gets shown)
+                tool_choice: step === MAX_STEPS - 1 ? "none" : "auto",
                 input,
                 previous_response_id: previousId,
                 store: true,
