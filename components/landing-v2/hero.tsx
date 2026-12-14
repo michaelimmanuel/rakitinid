@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import dynamic from "next/dynamic";
 import { openAdvisor } from "./advisor";
 import { gsap } from "gsap";
@@ -29,6 +29,8 @@ export default function Hero() {
     const hint = useRef<HTMLParagraphElement>(null);
     const progress = useRef(0);
     const [active, setActive] = useState(-1);
+    const last = useRef(-1);
+    const [dir, setDir] = useState(1);
     const [onScreen, setOnScreen] = useState(true);
 
     useEffect(() => {
@@ -52,7 +54,12 @@ export default function Hero() {
                 panel.current.style.visibility = fadeIn <= 0 ? "hidden" : "visible";
             }
             if (hint.current) hint.current.style.opacity = String(1 - clamp(p / 0.05));
-            setActive(activeAt(p));
+            const a = activeAt(p);
+            if (a !== last.current) {
+                setDir(a > last.current ? 1 : -1);
+                last.current = a;
+            }
+            setActive(a);
         };
         const st = ScrollTrigger.create({
             trigger: track.current,
@@ -110,12 +117,18 @@ export default function Hero() {
                         </div>
 
                         {/* one part at a time while scrolling; screen readers and reduced motion get the full list below */}
-                        <div ref={panel} aria-hidden="true" className="invisible opacity-0 motion-reduce:hidden">
+                        <div ref={panel} aria-hidden="true" className="invisible opacity-0 motion-reduce:hidden" style={{ "--dir": dir } as CSSProperties}>
+                            {/* keyed on the part, so each change remounts the text and replays its entrance */}
                             <p className="font-mono text-sm tabular-nums text-white/50">
-                                <span className="text-rakitin-orange">{pad(Math.max(0, active) + 1)}</span> / {pad(parts.length)}
+                                <span className="inline-flex overflow-hidden align-bottom text-rakitin-orange">
+                                    <span key={active} className="animate-swap">{pad(Math.max(0, active) + 1)}</span>
+                                </span>{" "}
+                                / {pad(parts.length)}
                             </p>
-                            <p className="mt-3 font-ttSquares text-[clamp(2.25rem,6vw,5rem)] leading-[0.95]">{part.label}</p>
-                            <p className="mt-3 max-w-sm text-lg text-white/70">{part.note}</p>
+                            <p className="mt-3 overflow-hidden pb-[0.08em] font-ttSquares text-[clamp(2.25rem,6vw,5rem)] leading-[0.95]">
+                                <span key={active} className="block animate-swap">{part.label}</span>
+                            </p>
+                            <p key={active} className="mt-3 max-w-sm animate-swap-fade text-lg text-white/70">{part.note}</p>
                             <div className="mt-6 flex gap-1.5">
                                 {parts.map((p, i) => (
                                     <span key={p.label} className={`h-[3px] w-8 rounded-full transition-colors duration-300 ${i === active ? "bg-rakitin-orange" : i < active ? "bg-white/60" : "bg-white/15"}`} />

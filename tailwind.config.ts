@@ -117,6 +117,15 @@ const config: Config = {
   				from: { transform: 'translateY(105%)' },
   				to: { transform: 'translateY(0)' }
   			},
+  			// --dir is 1 scrolling down, -1 scrolling up: new text enters from the scroll direction
+  			swap: {
+  				from: { transform: 'translateY(calc(var(--dir, 1) * 105%))' },
+  				to: { transform: 'translateY(0)' }
+  			},
+  			'swap-fade': {
+  				from: { opacity: '0', transform: 'translateY(calc(var(--dir, 1) * 0.75rem))' },
+  				to: { opacity: '1', transform: 'translateY(0)' }
+  			},
   			'accordion-up': {
   				from: {
   					height: 'var(--radix-accordion-content-height)'
@@ -130,7 +139,9 @@ const config: Config = {
   			'accordion-down': 'accordion-down 0.2s ease-out',
   			'accordion-up': 'accordion-up 0.2s ease-out',
   			fill: 'fill var(--slide-ms, 6000ms) linear both',
-  			rise: 'rise 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) both'
+  			rise: 'rise 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) both',
+  			swap: 'swap 0.6s cubic-bezier(0.16, 1, 0.3, 1) both',
+  			'swap-fade': 'swap-fade 0.6s cubic-bezier(0.16, 1, 0.3, 1) 80ms both'
   		}
   	}
   },
