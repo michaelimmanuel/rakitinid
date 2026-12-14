@@ -110,12 +110,11 @@ export async function GET(req: Request, { params }: { params: Promise<{ slug: st
         break;
       
       case "storage":
-        // Use MySQL's SIGNED cast to sort string as numbers
+        // capacity is a string ("256", "1000"): sort numerically
         try {
-          const data = await prisma.$queryRawUnsafe(`
-            SELECT * FROM ${slug} 
-            ORDER BY CAST(capacity AS SIGNED) ASC
-          `);
+          const data = (await prisma.storage.findMany()).sort(
+            (a, b) => parseInt(a.capacity) - parseInt(b.capacity)
+          );
           return NextResponse.json(await hideCost(data), { status: 200 });
         } catch (error: any) {
           return NextResponse.json({ error: error.message }, { status: 500 });

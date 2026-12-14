@@ -11,7 +11,7 @@ export async function GET(req: Request, { params }: { params: Promise<{ form_fac
   try {
     const casings = await prisma.casing.findMany({
       where: {
-         form_factor: form_factor.replace(/\s/g, "")
+         form_factor: { equals: form_factor.replace(/\s/g, ""), mode: "insensitive" }
       },
     });
 
