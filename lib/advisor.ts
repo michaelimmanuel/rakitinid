@@ -134,9 +134,9 @@ async function searchParts(db: PrismaClient, a: SearchArgs) {
     const where: Record<string, unknown> = {};
     if (a.max_price != null || a.min_price != null) where.price = { ...(a.max_price != null && { lte: a.max_price }), ...(a.min_price != null && { gte: a.min_price }) };
     if (a.socket_id != null && (a.type === "processor" || a.type === "motherboard")) where.socket_type_id = a.socket_id;
-    if (a.memory_type && a.type === "ram") where.memory_type = a.memory_type;
-    if (a.memory_type && a.type === "motherboard") where.supported_memory_type = a.memory_type;
-    if (a.query) where.name = { contains: a.query };
+    if (a.memory_type && a.type === "ram") where.memory_type = { equals: a.memory_type, mode: "insensitive" };
+    if (a.memory_type && a.type === "motherboard") where.supported_memory_type = { equals: a.memory_type, mode: "insensitive" };
+    if (a.query) where.name = { contains: a.query, mode: "insensitive" };
 
     let rows = await table(db, a.type).findMany({ where, select: select(a.type), orderBy: { price: "desc" }, take: 200 });
     if (a.type === "casing" && a.fits_board_form_factor) rows = rows.filter((r) => caseFits(String(r.form_factor), a.fits_board_form_factor!));
