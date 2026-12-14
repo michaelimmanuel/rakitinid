@@ -30,14 +30,14 @@ export default function Page() {
             <section id="services" className="scroll-mt-16">
                 <Services />
             </section>
-            <section id="prebuild" className="scroll-mt-16">
-                <ReadyToShip />
+            <section id="maintenance" className="scroll-mt-16 border-t border-white/10">
+                <Maintenence />
             </section>
             <section id="pcBuilder" className="scroll-mt-16">
                 <PcBuilder />
             </section>
-            <section id="maintenance" className="scroll-mt-16 border-t border-white/10">
-                <Maintenence />
+            <section id="prebuild" className="scroll-mt-16">
+                <ReadyToShip />
             </section>
             <section id="whatSetsUsApart" className="scroll-mt-16">
                 <WhatSetsUsApart />
