@@ -31,7 +31,7 @@ const getBadgeVariant = (status: string) => {
 interface PcBuild {
     id: string;
     status: string;
-    totalPrice: number;
+    totalPrice: number | null;
     createdAt: string;
   }
   
@@ -87,8 +87,8 @@ export default function AdminPage() {
       )
       .sort((a, b) => {
         if (sortConfig.key === null) return 0
-        const aValue = a[sortConfig.key]
-        const bValue = b[sortConfig.key]
+        const aValue = a[sortConfig.key] ?? 0
+        const bValue = b[sortConfig.key] ?? 0
         if (aValue < bValue) return sortConfig.direction === 'ascending' ? -1 : 1
         if (aValue > bValue) return sortConfig.direction === 'ascending' ? 1 : -1
         return 0
@@ -187,7 +187,7 @@ export default function AdminPage() {
                   </SelectContent>
                 </Select>
               </TableCell>
-              <TableCell>{build.totalPrice.toLocaleString()}</TableCell>
+              <TableCell>{(build.totalPrice ?? 0).toLocaleString()}</TableCell>
               <TableCell>{new Date(build.createdAt).toLocaleString()}</TableCell>
             </TableRow>
           ))}
