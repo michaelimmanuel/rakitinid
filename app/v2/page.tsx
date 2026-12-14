@@ -35,9 +35,6 @@ export default function Page() {
             <section id="prebuild" className="scroll-mt-16">
                 <ReadyToShip />
             </section>
-            <section id="advisor" className="scroll-mt-16 border-t border-white/10">
-                <Advisor />
-            </section>
             <section id="pcBuilder" className="scroll-mt-16">
                 <PcBuilder />
             </section>
@@ -50,6 +47,7 @@ export default function Page() {
             <section id="contact" className="scroll-mt-16">
                 <Contact />
             </section>
+            <Advisor />
         </main>
     );
 }

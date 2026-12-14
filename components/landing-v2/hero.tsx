@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import dynamic from "next/dynamic";
+import { openAdvisor } from "./advisor";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { parts, activeAt, clamp, EXPLODE_END, INTRO_END } from "./pc-parts";
@@ -103,9 +104,9 @@ export default function Hero() {
                                     Ready to ship
                                 </a>
                             </div>
-                            <a href="#advisor" className="mt-5 inline-block rounded text-sm text-white/60 underline-offset-4 hover:text-white hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-rakitin-orange">
+                            <button type="button" onClick={openAdvisor} className="mt-5 inline-block rounded text-left text-sm text-white/60 underline-offset-4 hover:text-white hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-rakitin-orange">
                                 Not sure what to buy? Tell our advisor your budget →
-                            </a>
+                            </button>
                         </div>
 
                         {/* one part at a time while scrolling; screen readers and reduced motion get the full list below */}
