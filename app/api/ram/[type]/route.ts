@@ -10,7 +10,7 @@ export async function GET(req: Request, { params }: { params: Promise<{ type: st
   try {
     const ram = await prisma.ram.findMany({
       where: {
-         memory_type: type.replace(/\s/g, "")
+         memory_type: { equals: type.replace(/\s/g, ""), mode: "insensitive" }
       },
     });
 

@@ -14,7 +14,7 @@ export async function GET(req: Request, { params }: { params: Promise<{ brand: s
   try {
     const processors = await prisma.processor.findMany({
       where: {
-        brand,
+        brand: { equals: brand, mode: "insensitive" },
       },
     });
 
