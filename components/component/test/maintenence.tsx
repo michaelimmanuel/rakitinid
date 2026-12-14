@@ -4,18 +4,17 @@ import Image from 'next/image'
 import { useState } from 'react'
 
 const tiers = [
-  { dir: 'bronze', name: 'Bronze', price: '125K', fits: '' },
-  { dir: 'silver', name: 'Silver', price: '175K', fits: 'ATX – mATX' },
+  { dir: 'bronze', name: 'Bronze', price: '150K', fits: '' },
   { dir: 'gold', name: 'Gold', price: '300K', fits: 'ATX – mATX' },
-  { dir: 'ultimate', name: 'Ultimate', price: '400K', fits: 'ATX – mATX' },
+  { dir: 'ultimate', name: 'Platinum', price: '400K', fits: 'ATX – mATX' },
 ]
 
 // one row per kind of work; cells follow the tier order above
 const rows: { label: string; cells: string[] }[] = [
-  { label: 'CPU thermal paste', cells: ['Repaste', 'Repaste', 'Premium paste', 'Premium paste'] },
-  { label: 'Components', cells: ['Dusting', 'Detailed dusting', 'Full cleaning', 'Detailing'] },
-  { label: 'Case', cells: ['', '', 'Cleaning', 'Wash & detailing'] },
-  { label: 'Full teardown & reassembly', cells: ['', '', 'Included', 'Included'] },
+  { label: 'CPU thermal paste', cells: ['Repaste', 'Premium paste', 'Premium paste'] },
+  { label: 'Components', cells: ['Dusting', 'Full cleaning', 'Detailing'] },
+  { label: 'Case', cells: ['', 'Cleaning', 'Wash & detailing'] },
+  { label: 'Full teardown & reassembly', cells: ['', 'Included', 'Included'] },
 ]
 
 function Compare({ dir, n, name }: { dir: string; n: number; name: string }) {
@@ -48,7 +47,7 @@ function Compare({ dir, n, name }: { dir: string; n: number; name: string }) {
 }
 
 const Maintenence = () => {
-  const [tier, setTier] = useState(3)
+  const [tier, setTier] = useState(2)
   const [photo, setPhoto] = useState(1)
   const t = tiers[tier]
 

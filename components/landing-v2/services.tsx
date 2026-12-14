@@ -41,7 +41,7 @@ export default function Services() {
                 <a href="#maintenance" className={tile}>
                     <Head n="04" title="Clean" />
                     <p className="mt-10 text-white/70">
-                        Deep cleaning and fresh thermal paste, from <span className="font-mono text-white">Rp 125K</span>.
+                        Deep cleaning and fresh thermal paste, from <span className="font-mono text-white">Rp 150K</span>.
                     </p>
                 </a>
             </div>
