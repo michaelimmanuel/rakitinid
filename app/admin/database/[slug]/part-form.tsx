@@ -124,7 +124,7 @@ export function PartForm({ slug, part, open, fields, sockets, onClose, onSaved }
                         )}
                     </div>
                 </form>
-                {error && <p role="alert" className="text-sm text-red-600">{error}</p>}
+                {error && <p role="alert" className="text-sm text-red-400">{error}</p>}
                 <DialogFooter>
                     <Button variant="outline" onClick={onClose}>Cancel</Button>
                     <Button type="submit" form="part-form" disabled={saving}>{saving ? "Saving…" : part ? "Save changes" : "Add part"}</Button>

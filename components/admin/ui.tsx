@@ -35,10 +35,10 @@ export const STATUS_LABEL: Record<string, string> = {
     cancelled: "Cancelled",
 };
 export const STATUS_STYLE: Record<string, string> = {
-    "Not Approved": "bg-amber-50 text-amber-800 ring-amber-600/20",
-    "in-progress": "bg-blue-50 text-blue-800 ring-blue-600/20",
-    completed: "bg-emerald-50 text-emerald-800 ring-emerald-600/20",
-    cancelled: "bg-zinc-100 text-zinc-600 ring-zinc-500/20",
+    "Not Approved": "bg-amber-400/10 text-amber-300 ring-amber-400/25",
+    "in-progress": "bg-sky-400/10 text-sky-300 ring-sky-400/25",
+    completed: "bg-emerald-400/10 text-emerald-300 ring-emerald-400/25",
+    cancelled: "bg-zinc-400/10 text-zinc-400 ring-zinc-400/20",
 };
 
 export function StatusPill({ status }: { status: string }) {

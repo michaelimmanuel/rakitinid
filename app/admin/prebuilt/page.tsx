@@ -42,7 +42,7 @@ export default function PrebuiltPage() {
                             <div className="space-y-2 p-4">
                                 <div className="flex items-center gap-2 text-xs">
                                     <span className="rounded-full bg-muted px-2 py-0.5 font-medium">{p.category}</span>
-                                    <span className={p.quantity > 0 ? "text-emerald-700" : "text-muted-foreground"}>{p.quantity > 0 ? `${p.quantity} in stock` : "Out of stock"}</span>
+                                    <span className={p.quantity > 0 ? "text-emerald-400" : "text-muted-foreground"}>{p.quantity > 0 ? `${p.quantity} in stock` : "Out of stock"}</span>
                                 </div>
                                 <div>
                                     <p className="font-medium group-hover:underline">{p.name}</p>

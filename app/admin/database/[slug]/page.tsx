@@ -108,7 +108,7 @@ export default function PartsPage({ params }: { params: Promise<{ slug: string }
                                     <TableCell className="pr-5">
                                         <div className="flex justify-end gap-1">
                                             <Button variant="ghost" size="icon" aria-label={`Edit ${p.name}`} onClick={() => setEditing(p)}><Pencil /></Button>
-                                            <Button variant="ghost" size="icon" aria-label={`Delete ${p.name}`} className="text-red-600 hover:bg-red-50 hover:text-red-700" onClick={() => remove(p)}><Trash2 /></Button>
+                                            <Button variant="ghost" size="icon" aria-label={`Delete ${p.name}`} className="text-red-400 hover:bg-red-500/10 hover:text-red-300" onClick={() => remove(p)}><Trash2 /></Button>
                                         </div>
                                     </TableCell>
                                 </TableRow>

@@ -5,7 +5,7 @@ import { SidebarInset, SidebarProvider, SidebarTrigger } from "@/components/ui/s
 import { AppSidebar } from "@/components/app-sidebar";
 import { Toaster } from "@/components/ui/toaster";
 
-// data-admin switches the whole document (portals included) to the light theme, see globals.css
+// data-admin styles the whole document (portals included) as the admin, see globals.css
 export function AdminShell({ children }: { children: React.ReactNode }) {
     const pathname = usePathname();
 

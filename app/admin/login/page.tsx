@@ -45,7 +45,7 @@ export default function AdminLoginPage() {
                         <Label htmlFor="password">Password</Label>
                         <Input id="password" name="password" type="password" autoComplete="current-password" required />
                     </div>
-                    {error && <p role="alert" className="text-sm text-red-600">{error}</p>}
+                    {error && <p role="alert" className="text-sm text-red-400">{error}</p>}
                     <Button type="submit" className="w-full" disabled={busy}>
                         {busy ? "Signing in…" : "Sign in"}
                     </Button>

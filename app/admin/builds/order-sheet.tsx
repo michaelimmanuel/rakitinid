@@ -112,7 +112,7 @@ export function OrderSheet({ id, onClose, onChanged }: { id: number | null; onCl
                                         {g.slots.map((slot) => {
                                             const l = line(slot);
                                             return (
-                                                <li key={slot} className={`flex items-center gap-3 px-3 py-2 text-sm ${edits[slot] ? "bg-amber-50" : ""}`}>
+                                                <li key={slot} className={`flex items-center gap-3 px-3 py-2 text-sm ${edits[slot] ? "bg-amber-400/10" : ""}`}>
                                                     <span className="w-28 shrink-0 text-muted-foreground">{slot}</span>
                                                     <button type="button" onClick={() => setPicking(slot)} className="min-w-0 flex-1 truncate text-left hover:underline">
                                                         {l.name || <span className="text-muted-foreground/60">Choose…</span>}
@@ -170,7 +170,7 @@ export function OrderSheet({ id, onClose, onChanged }: { id: number | null; onCl
                             <Button variant="outline" onClick={() => window.open(`/test/test/${build.id}`, "_blank")} disabled={dirty} title={dirty ? "Save first" : undefined}>
                                 <FileText /> Invoice
                             </Button>
-                            <Button variant="ghost" className="ml-auto text-red-600 hover:bg-red-50 hover:text-red-700" onClick={remove}>
+                            <Button variant="ghost" className="ml-auto text-red-400 hover:bg-red-500/10 hover:text-red-300" onClick={remove}>
                                 <Trash2 /> Delete
                             </Button>
                         </div>

@@ -124,10 +124,10 @@ export function PrebuiltForm({ open, prebuilt, onClose, onSaved }: { open: boole
                         <Input id="pb-image" type="file" accept="image/*" onChange={(e) => setImage(e.target.files?.[0] ?? null)} />
                     </div>
                 </form>
-                {error && <p role="alert" className="text-sm text-red-600">{error}</p>}
+                {error && <p role="alert" className="text-sm text-red-400">{error}</p>}
                 <DialogFooter className="gap-2 sm:justify-between">
                     {prebuilt ? (
-                        <Button variant="ghost" className="text-red-600 hover:bg-red-50 hover:text-red-700" onClick={remove} disabled={busy}><Trash2 /> Delete</Button>
+                        <Button variant="ghost" className="text-red-400 hover:bg-red-500/10 hover:text-red-300" onClick={remove} disabled={busy}><Trash2 /> Delete</Button>
                     ) : <span />}
                     <div className="flex gap-2">
                         <Button variant="outline" onClick={onClose}>Cancel</Button>

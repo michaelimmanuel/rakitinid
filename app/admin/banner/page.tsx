@@ -124,7 +124,7 @@ export default function BannerPage() {
                                                         {/* eslint-disable-next-line @next/next/no-img-element */}
                                                         <img src={b.src_mobile} alt="" className="hidden aspect-[4/5] w-12 rounded-md border object-cover sm:block" />
                                                         <span className="min-w-0 flex-1 truncate text-sm">{b.alt || <span className="text-muted-foreground">No description</span>}</span>
-                                                        <Button variant="ghost" size="icon" aria-label={`Delete banner ${i + 1}`} className="text-red-600 hover:bg-red-50 hover:text-red-700" onClick={() => remove(b)}>
+                                                        <Button variant="ghost" size="icon" aria-label={`Delete banner ${i + 1}`} className="text-red-400 hover:bg-red-500/10 hover:text-red-300" onClick={() => remove(b)}>
                                                             <Trash2 />
                                                         </Button>
                                                     </li>

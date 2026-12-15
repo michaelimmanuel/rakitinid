@@ -35,7 +35,7 @@ body {
 }
 
 @layer base {
-  :root, html:has([data-admin]) {
+  :root {
     --background: 0 0% 100%;
     --foreground: 222.2 84% 4.9%;
     --card: 0 0% 100%;
@@ -137,12 +137,40 @@ body {
   background-size: 120px 120px, 120px 120px, 24px 24px, 24px 24px;
 }
 
-/* admin: light theme (see the :has() selector above), no floating WhatsApp button */
+/* admin: dark dashboard on the shadcn dark tokens (html has .dark), no floating WhatsApp button */
 html:has([data-admin]) {
-  color-scheme: light;
+  color-scheme: dark;
+  /* neutral dark close to the site's black, orange for primary actions */
+  --background: 0 0% 5.5%;
+  --foreground: 0 0% 96%;
+  --card: 0 0% 8.5%;
+  --card-foreground: 0 0% 96%;
+  --popover: 0 0% 9.5%;
+  --popover-foreground: 0 0% 96%;
+  --primary: 20 90% 58%;
+  --primary-foreground: 0 0% 6%;
+  --secondary: 0 0% 14%;
+  --secondary-foreground: 0 0% 96%;
+  --muted: 0 0% 13%;
+  --muted-foreground: 0 0% 62%;
+  --accent: 0 0% 15%;
+  --accent-foreground: 0 0% 96%;
+  --destructive: 0 70% 45%;
+  --destructive-foreground: 0 0% 98%;
+  --border: 0 0% 16%;
+  --input: 0 0% 18%;
+  --ring: 20 90% 58%;
+  --sidebar-background: 0 0% 7%;
+  --sidebar-foreground: 0 0% 85%;
+  --sidebar-primary: 20 90% 58%;
+  --sidebar-primary-foreground: 0 0% 6%;
+  --sidebar-accent: 0 0% 13%;
+  --sidebar-accent-foreground: 0 0% 98%;
+  --sidebar-border: 0 0% 14%;
+  --sidebar-ring: 20 90% 58%;
 }
 html:has([data-admin]) body {
-  background: hsl(var(--muted) / 0.4);
+  background: hsl(var(--background));
   color: hsl(var(--foreground));
 }
 html:has([data-admin]) .wa-float {
