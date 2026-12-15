@@ -3,6 +3,9 @@ import React, { useEffect, useState } from "react";
 import InvoicePDF from "@/components/InvoicePdf";
 import { PDFViewer, PDFDownloadLink } from "@react-pdf/renderer";
 import { useParams } from "next/navigation";
+import { Download } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { PageHeader, Panel } from "@/components/admin/ui";
 
 const InvoicePage = () => {
   const {id} = useParams();
@@ -39,24 +42,28 @@ const InvoicePage = () => {
   }, []);
 
   return (
-    <div>
-      <h1>Invoice</h1>
-
-      {invoiceData ? (
-        <>
-          {/* PDF Preview */}
-          <PDFViewer style={{ width: "100%", height: "500px" }}>
-            <InvoicePDF invoiceData={invoiceData} id="service"/>
+    <>
+      <PageHeader
+        title={`Service invoice #${id}`}
+        description="Print it from the viewer, or download the PDF to send."
+        actions={invoiceData && (
+          <Button asChild>
+            <PDFDownloadLink document={<InvoicePDF invoiceData={invoiceData} id="service" />} fileName={`rakitin-service-${id}.pdf`}>
+              <Download /> Download PDF
+            </PDFDownloadLink>
+          </Button>
+        )}
+      />
+      <Panel className="overflow-hidden">
+        {invoiceData ? (
+          <PDFViewer style={{ width: "100%", height: "75vh", border: 0 }}>
+            <InvoicePDF invoiceData={invoiceData} id="service" />
           </PDFViewer>
-
-          {/* PDF Download */}
-          <PDFDownloadLink document={<InvoicePDF invoiceData={invoiceData} id="service"  />} fileName="invoice.pdf">
-          </PDFDownloadLink>
-        </>
-      ) : (
-        <p>Loading invoice...</p>
-      )}
-    </div>
+        ) : (
+          <div className="h-[75vh] animate-pulse bg-muted" />
+        )}
+      </Panel>
+    </>
   );
 };
 

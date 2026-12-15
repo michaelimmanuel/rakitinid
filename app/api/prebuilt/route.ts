@@ -61,6 +61,7 @@ export async function POST(req: Request) {
         coverImage: fields.coverImage,
         image: fields.image,
         discountPrice: parseInt(fields.discountPrice),
+        quantity: parseInt(fields.quantity) || 0,
         items: fields.items,
       },
     });

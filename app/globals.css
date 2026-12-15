@@ -35,7 +35,7 @@ body {
 }
 
 @layer base {
-  :root {
+  :root, html:has([data-admin]) {
     --background: 0 0% 100%;
     --foreground: 222.2 84% 4.9%;
     --card: 0 0% 100%;
@@ -135,4 +135,16 @@ body {
     linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
     linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
   background-size: 120px 120px, 120px 120px, 24px 24px, 24px 24px;
+}
+
+/* admin: light theme (see the :has() selector above), no floating WhatsApp button */
+html:has([data-admin]) {
+  color-scheme: light;
+}
+html:has([data-admin]) body {
+  background: hsl(var(--muted) / 0.4);
+  color: hsl(var(--foreground));
+}
+html:has([data-admin]) .wa-float {
+  display: none;
 }

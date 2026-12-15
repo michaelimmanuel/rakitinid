@@ -75,6 +75,10 @@ export async function POST(req: Request, { params }: { params: Promise<{ slug: s
     if (fields.quantity && typeof fields.quantity === 'string') {
       fields.quantity = parseInt(fields.quantity, 10);
     }
+    // purchase_price is an Int column; the admin form sends it as text
+    if (typeof fields.purchase_price === 'string') {
+      fields.purchase_price = fields.purchase_price === '' ? null : parseInt(fields.purchase_price, 10);
+    }
 
     // Create a new entry in the database
     const newEntry = await db.create({

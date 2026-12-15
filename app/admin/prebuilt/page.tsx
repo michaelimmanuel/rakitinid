@@ -1,191 +1,75 @@
 "use client";
-import * as React from "react";
-import { Button } from "@/components/ui/button";
-import axios from "axios";
+
 import { useEffect, useState } from "react";
-import CreateDialog from "./createDialog";
-import {
-  Carousel,
-  CarouselApi,
-  CarouselContent,
-  CarouselItem,
-  CarouselNext,
-  CarouselPrevious,
-} from "@/components/ui/carousel";
-import EditDialog from "./editDialog";
-
-import { cn } from "@/lib/utils";
-import PrebuildCard from "@/components/component/test/prebuilt-card";
-
-interface PrebuiltItem {
-    coverImage: string;
-    createdAt: string;
-    description: string;
-    id: number;
-    image: string;
-    name: string;
-    price: number;
-    updatedAt: string;
-    subtitle: string;
-    discountPrice: number;
-    category: string;
-    items: string[];
-}
+import axios from "axios";
+import { Plus } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { useToast } from "@/hooks/use-toast";
+import { Empty, PageHeader, Panel, rp } from "@/components/admin/ui";
+import { PrebuiltForm, type Prebuilt } from "./prebuilt-form";
 
 export default function PrebuiltPage() {
-  const [api, setApi] = React.useState<CarouselApi>();
-  const [current, setCurrent] = React.useState(0);
-  const [count, setCount] = React.useState(0);
-  const [prebuilts, setPrebuilts] = useState<any[]>([]);
-  const [loading, setLoading] = useState(false);
-  const [createDialog, setCreateDialog] = useState(false);
-  const [editDialog, setEditDialog] = useState(false);
-  const [selectedItem, setSelectedItem] = useState<PrebuiltItem | null>(null);
-  
+    const { toast } = useToast();
+    const [list, setList] = useState<Prebuilt[] | null>(null);
+    const [editing, setEditing] = useState<Prebuilt | "new" | null>(null);
 
-  useEffect(() => {
-    if (!api) {
-      return;
-    }
+    const load = () => axios.get<Prebuilt[]>("/api/prebuilt").then((r) => setList(r.data)).catch(() => setList([]));
+    useEffect(() => {
+        load();
+    }, []);
 
-    setCount(api.scrollSnapList().length);
-    setCurrent(api.selectedScrollSnap());
+    return (
+        <>
+            <PageHeader
+                title="Prebuilt PCs"
+                description="The ready-to-ship PCs in the website's “Ready to ship” section."
+                actions={<Button onClick={() => setEditing("new")}><Plus /> New prebuilt</Button>}
+            />
 
-    api.on("select", () => {
-      setCurrent(api.selectedScrollSnap());
-    });
-    fetchData();
-  }, [api]);
-
-  const fetchData = async () => {
-    setLoading(true);
-    try {
-      const response = await axios.get("/api/prebuilt");
-      console.log(response.data);
-      setPrebuilts(response.data);
-    } catch (error) {
-      console.error("Failed to fetch prebuilts:", error);
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  const handleCreate = async () => {
-    setCreateDialog(true);
-  };
-
-  const handleClick = (item : any) => {
-    setSelectedItem(item);
-    setEditDialog(true);
-  }
-
-  return (
-    <div className="flexrow">
-      <h1>Prebuilt Section</h1>
-      <Button variant={"success"} className="mt-5" onClick={handleCreate}>
-        Create New Prebuilt
-      </Button>
-
-      <div className="bg-[#36343A] pt-10">
-        <div className="ml-10">
-          <h1 className="text-3xl font-semibold text-left text-white">
-            Explore Our Prebuilt PC Collection
-          </h1>
-          <p className="text-lg text-white text-left font-light">
-            High-performance, expertly crafted PCs
-          </p>
-        </div>
-
-        <div className="w-full mx-auto dark text-foreground py-8 rounded-xl">
-          <Carousel
-            opts={{
-              align: "center",
-            }}
-            setApi={setApi}
-            className="relative overflow-x-visible"
-          >
-            <CarouselContent className="">
-              {prebuilts.map((prebuilt, index) => (
-                <div onClick={() => handleClick(prebuilt)}>
-                <CarouselItem
-                  key={index}
-                  className="pl-4 basis-full md:basis-[45%] lg:basis-[30%]"
-                >
-                  <div className="p-1 mx-2">
-                    <PrebuildCard
-                      src={prebuilt.coverImage}
-                      subtitle={prebuilt.subtitle}
-                      alt={prebuilt.name}
-                      title={prebuilt.name}
-                      price={prebuilt.price}
-                      items={prebuilt.items}
-                      discountPrice={prebuilt.discountPrice}
-                    />
-
-{/* coverImage: string;
-    createdAt: string;
-    description: string;
-    id: number;
-    image: string;
-    name: string;
-    price: number;
-    updatedAt: string;
-    subtitle: string;
-    discountPrice: number;
-    category: string;
-    items: string[]; */}
-                  </div>
-                </CarouselItem>
+            {list && list.length === 0 ? (
+                <Panel><Empty>No prebuilt PCs yet. Add one and it shows up on the website.</Empty></Panel>
+            ) : (
+                <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+                    {!list && Array.from({ length: 3 }).map((_, i) => <div key={i} className="h-80 animate-pulse rounded-xl bg-muted" />)}
+                    {list?.map((p) => (
+                        <button key={p.id} type="button" onClick={() => setEditing(p)} className="group overflow-hidden rounded-xl border bg-card text-left shadow-sm transition-colors hover:border-foreground/25">
+                            <div className="aspect-[4/3] bg-muted">
+                                {p.coverImage && (
+                                    // eslint-disable-next-line @next/next/no-img-element
+                                    <img src={p.coverImage} alt="" className="h-full w-full object-cover" />
+                                )}
+                            </div>
+                            <div className="space-y-2 p-4">
+                                <div className="flex items-center gap-2 text-xs">
+                                    <span className="rounded-full bg-muted px-2 py-0.5 font-medium">{p.category}</span>
+                                    <span className={p.quantity > 0 ? "text-emerald-700" : "text-muted-foreground"}>{p.quantity > 0 ? `${p.quantity} in stock` : "Out of stock"}</span>
+                                </div>
+                                <div>
+                                    <p className="font-medium group-hover:underline">{p.name}</p>
+                                    {p.subtitle && <p className="text-sm text-muted-foreground">{p.subtitle}</p>}
+                                </div>
+                                <p className="tabular-nums">
+                                    <span className="font-semibold">{rp(p.price)}</span>
+                                    {!!p.discountPrice && <span className="ml-2 text-sm text-muted-foreground line-through">{rp(p.discountPrice)}</span>}
+                                </p>
+                                {!!p.items?.length && <p className="line-clamp-2 text-xs text-muted-foreground">{p.items.join(" · ")}</p>}
+                            </div>
+                        </button>
+                    ))}
                 </div>
-              ))}
-            </CarouselContent>
+            )}
 
-            {/* Navigation and indicators */}
-            <div className="mt-8 flex items-center justify-center gap-8">
-              <CarouselPrevious
-                variant="outline"
-                className="static translate-y-0 h-10 w-10 rounded-full border-white bg-[#36343A] hover:bg-[#36343A]"
-              />
-
-              {/* Indicators */}
-              <div className="flex gap-2 items-center">
-                {Array.from({ length: count }).map((_, index) => (
-                  <Button
-                    key={index}
-                    variant="ghost"
-                    size="icon"
-                    className={cn(
-                      "h-2 w-2 rounded-full bg-black transition-colors",
-                      index === current && "bg-primary scale-125"
-                    )}
-                    aria-label={`Go to slide ${index + 1}`}
-                    onClick={() => api?.scrollTo(index)}
-                  />
-                ))}
-              </div>
-
-              <CarouselNext
-                variant="outline"
-                className="static translate-y-0 h-10 w-10 rounded-full border-white bg-[#36343A] hover:bg-[#36343A]"
-              />
-            </div>
-          </Carousel>
-        </div>
-      </div>
-
-      <CreateDialog
-        isOpen={createDialog}
-        onClose={() => setCreateDialog(false)}
-        onSave={fetchData}
-      />
-
-      <EditDialog 
-        isOpen={editDialog}
-        onClose={() => setEditDialog(false)}
-        onSave={fetchData}
-        data = {selectedItem}
-      />
-
-    </div>
-  );
+            {editing != null && <PrebuiltForm
+                key={editing === "new" ? "new" : editing.id}
+                open={editing != null}
+                prebuilt={editing === "new" ? null : editing}
+                onClose={() => setEditing(null)}
+                onSaved={(msg) => {
+                    setEditing(null);
+                    load();
+                    toast({ title: msg });
+                }}
+            />}
+        </>
+    );
 }

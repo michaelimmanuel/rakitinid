@@ -24,3 +24,10 @@ export async function POST(req: Request) {
 
   return NextResponse.json({ error: 'Invalid username or password' }, { status: 401 });
 }
+
+// log out: the token is stateless, so clearing the cookie is all there is to it
+export async function DELETE() {
+  const response = NextResponse.json({ message: 'Logged out' }, { status: 200 });
+  response.cookies.set('token', '', { maxAge: 0, path: '/' });
+  return response;
+}

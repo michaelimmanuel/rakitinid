@@ -1,92 +1,71 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import axios from "axios";
+import { useRouter } from "next/navigation";
+import { Plus, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { useToast } from "@/hooks/use-toast";
+import { PageHeader, Panel, rp } from "@/components/admin/ui";
 
+type Line = { name: string; price: string };
 
-export default function Page(){
-    const [fields, setFields] = useState<{ name: string; price: string }[]>([]);
+// A standalone invoice for walk-in service work (cleaning, repairs, installs)
+export default function ServicePage() {
+    const router = useRouter();
+    const { toast } = useToast();
+    const [lines, setLines] = useState<Line[]>([{ name: "", price: "" }]);
+    const [busy, setBusy] = useState(false);
 
+    const filled = lines.filter((l) => l.name.trim() && Number(l.price) > 0);
+    const total = filled.reduce((s, l) => s + Number(l.price), 0);
+    const update = (i: number, patch: Partial<Line>) => setLines((all) => all.map((l, j) => (j === i ? { ...l, ...patch } : l)));
 
-    const handleAddField = () => {
-        setFields([...fields, { name: '', price: '' }]);
-    };
-
-    // Update a field
-    const handleFieldChange = (index: number, key: 'name' | 'price', value: string) => {
-        const updatedFields = [...fields];
-        updatedFields[index][key] = value;
-        setFields(updatedFields);
-    };
-
-    // Remove a field
-    const handleRemoveField = (index: number) => {
-        const updatedFields = fields.filter((_, i) => i !== index);
-        setFields(updatedFields);
-    };
-
-    const updateService = () => {
-        const total = fields.reduce((acc, field) => {
-            return acc + Number(field.price);
-        }, 0);
-
-        const name = fields
-        console.log('Service Name:', name);
-        console.log('Service Total:', total);
-
-        if(!name || !total){
-            throw new Error('Please fill in all fields');
-         
+    const create = async (e: React.FormEvent) => {
+        e.preventDefault();
+        setBusy(true);
+        try {
+            const r = await axios.post<{ id: number }>("/api/service", { name: filled, price: total });
+            router.push(`/admin/service/invoice/${r.data.id}`);
+        } catch {
+            toast({ title: "Invoice wasn't created", variant: "destructive" });
+            setBusy(false);
         }
-        axios.post('/api/service', {
-            name: name,
-            price: total
-        }).then((response) => {
-            console.log(response.data);
-        }
-        ).catch((error) => {
-            console.error('Failed to update service:', error);
-        });
-
     };
 
     return (
-        <div className="flex flex-col items-center mt-10 mb-28">
-            
-           
-            <div className="mt-4 ">
-            <Button variant={"default"} className="w-full"  onClick={handleAddField} >Add Service</Button>
-            {fields.length > 0 && (
-                <Button variant={"default"} className="w-full mt-5 mb-5" onClick={updateService}>Save Service Data</Button>
-            )}
-                {fields.map((field, index) => (
-                <div key={index} className="flex space-x-2 text-black">
-                    <input
-                    type="text"
-                    placeholder="Name"
-                    value={field.name}
-                        onChange={(e) => handleFieldChange(index, 'name', e.target.value)}
-                        className="p-2 border rounded"
-                        />
-                        <input
-                        type="text"
-                        placeholder="Value"
-                        value={field.price}
-                        onChange={(e) => handleFieldChange(index, 'price', e.target.value)}
-                        className="p-2 border rounded"
-                        />
-                        <button
-                        className="p-2 bg-red-500 text-white rounded"
-                        onClick={() => handleRemoveField(index)}
-                        >
-                        Remove
-                        </button>
-                </div>
-                ))}
-            </div>
-
-           
-        </div>
+        <>
+            <PageHeader title="Service invoice" description="Bill walk-in work like cleaning, repairs or installs. You'll get a PDF to print or send." />
+            <Panel className="max-w-2xl">
+                <form onSubmit={create}>
+                    <div className="space-y-2 p-5">
+                        <div className="grid grid-cols-[1fr_9rem_2.25rem] gap-2 px-1 text-xs font-medium uppercase tracking-wide text-muted-foreground">
+                            <span>Service</span>
+                            <span className="text-right">Price (Rp)</span>
+                        </div>
+                        {lines.map((l, i) => (
+                            <div key={i} className="grid grid-cols-[1fr_9rem_2.25rem] gap-2">
+                                <Input value={l.name} aria-label={`Service ${i + 1}`} placeholder="e.g. Platinum cleaning" onChange={(e) => update(i, { name: e.target.value })} />
+                                <Input value={l.price} aria-label={`Price ${i + 1}`} inputMode="numeric" className="text-right" placeholder="0" onChange={(e) => update(i, { price: e.target.value.replace(/[^\d]/g, "") })} />
+                                <Button type="button" variant="ghost" size="icon" aria-label={`Remove line ${i + 1}`} disabled={lines.length === 1} onClick={() => setLines((all) => all.filter((_, j) => j !== i))}>
+                                    <X />
+                                </Button>
+                            </div>
+                        ))}
+                        <Button type="button" variant="outline" size="sm" onClick={() => setLines((all) => [...all, { name: "", price: "" }])}>
+                            <Plus /> Add line
+                        </Button>
+                    </div>
+                    <div className="flex items-center justify-between border-t bg-muted/30 px-5 py-4">
+                        <div>
+                            <p className="text-sm text-muted-foreground">Total</p>
+                            <p className="text-xl font-semibold tabular-nums">{rp(total)}</p>
+                        </div>
+                        <Button type="submit" disabled={!filled.length || busy}>{busy ? "Creating…" : "Create invoice"}</Button>
+                    </div>
+                </form>
+            </Panel>
+        </>
     );
 }
