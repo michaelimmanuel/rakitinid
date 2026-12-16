@@ -1,11 +1,10 @@
 import { hideCost } from "@/lib/hide-cost";
 import { NextResponse } from 'next/server';
-import { PrismaClient } from '@prisma/client';
+import { prisma } from "@/lib/prisma";
 import { ObjectCannedACL, PutObjectCommand } from '@aws-sdk/client-s3';
 import s3 from '@/lib/s3'; // Import the S3 client
 import { randomUUID } from 'crypto';
 
-const prisma = new PrismaClient();
 
 export async function GET(req: Request) {
   try {
@@ -26,8 +25,6 @@ export async function GET(req: Request) {
   } catch (error: any) {
     console.error('Error fetching processors:', error);
     return NextResponse.json({ error: error.message }, { status: 500 });
-  } finally {
-    await prisma.$disconnect();
   }
 }
 
@@ -98,7 +95,5 @@ export async function POST(req: Request) {
   } catch (error: any) {
     console.error('Error in POST handler:', error);
     return NextResponse.json({ error: error.message || 'An error occurred' }, { status: 500 });
-  } finally {
-    await prisma.$disconnect();
   }
 }

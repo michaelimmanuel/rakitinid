@@ -16,7 +16,7 @@ There is no test suite.
 
 ## Stack
 
-Next.js 16 App Router, React 19, TypeScript, Tailwind 3 + shadcn/ui (`components/ui`, `components.json`), Prisma 5 on MySQL. Path alias `@/*` → repo root.
+Next.js 16 App Router, React 19, TypeScript, Tailwind 3 + shadcn/ui (`components/ui`, `components.json`), Prisma 5 on PostgreSQL. Path alias `@/*` → repo root.
 
 Next 16 specifics already in use here: route-handler/page `params` is a `Promise` (`await params`), and middleware is `proxy.ts` exporting `proxy()` (not `middleware.ts`).
 
@@ -32,4 +32,4 @@ PC-building shop ("Rakitin"): a public landing page plus an admin panel for mana
 - **Builds**: the `build` model stores each part as a denormalized string name + `<part>Price` column (fixed slots like `fan1..4`, `accessories1..5`, `storage1..2`, `monitor1..2`) and `service` as JSON — not foreign keys.
 - **Images**: uploaded via multipart `formData` in route handlers to DigitalOcean Spaces (`lib/s3.ts`, `DO_SPACES_*` env vars); banners use Vercel Blob (`BLOB_READ_WRITE_TOKEN`). New remote image hosts must be added to `images.remotePatterns` in `next.config.mjs` (image optimization is disabled).
 - **Invoices**: PDF generated with `@react-pdf/renderer` in `components/InvoicePdf.tsx`, rendered under `app/admin/service/invoice/[id]`.
-- Each route file instantiates its own `new PrismaClient()` (no shared singleton).
+- **Database client**: every route imports the shared client from `lib/prisma.ts` (`import { prisma } from "@/lib/prisma"`). Don't call `new PrismaClient()` in a route or call `$disconnect()` per request: each client opens its own connection pool, and the hosted Postgres has a small connection limit.

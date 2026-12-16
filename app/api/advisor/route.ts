@@ -1,12 +1,11 @@
 import { NextResponse } from "next/server";
-import { PrismaClient } from "@prisma/client";
+import { prisma } from "@/lib/prisma";
 import OpenAI from "openai";
 import { INSTRUCTIONS, runTool, tools, type Build } from "@/lib/advisor";
 
 // Public endpoint for the PC advisor chat on the landing page (allowlisted in proxy.ts).
 export const maxDuration = 60;
 
-const prisma = new PrismaClient();
 const MODEL = "gpt-6-luna";
 const MAX_STEPS = 10; // model calls per customer message, so a confused tool loop can't run up the bill
 const MAX_MESSAGE = 1000;

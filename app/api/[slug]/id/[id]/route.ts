@@ -1,5 +1,5 @@
 import { hideCost } from "@/lib/hide-cost";
-import { PrismaClient } from '@prisma/client';
+import { prisma } from "@/lib/prisma";
 import { NextResponse } from 'next/server';
 import { S3Client, PutObjectCommand, DeleteObjectCommand} from '@aws-sdk/client-s3';
 import { Upload } from '@aws-sdk/lib-storage'; // Import Upload utility from AWS SDK
@@ -9,7 +9,6 @@ import path from 'path';
 import s3 from '@/lib/s3';
 type Slug = 'casing' | 'processor' | 'gpu' | 'motherboard' | 'psu' | 'ram' | 'storage' | 'fan' | 'accessories' | 'cooler' | 'monitor';
 
-const prisma = new PrismaClient();
 
 
 const modelMap: Record<Slug, any> = {
@@ -115,8 +114,6 @@ export async function PUT(req: Request, { params }: { params: Promise<{ slug: st
   } catch (error: any) {
     console.error('Error in PUT handler:', error);
     return NextResponse.json({ error: error.message || 'An error occurred' }, { status: 500 });
-  } finally {
-    await prisma.$disconnect();
   }
 }
 
@@ -157,8 +154,6 @@ export async function GET(req: Request, { params }: { params: Promise<{ slug: st
     return NextResponse.json(await hideCost(record), { status: 200 });
   } catch (error: any) {
     return NextResponse.json({ error: error.message }, { status: 500 });
-  } finally {
-    await prisma.$disconnect();
   }
 }
 
@@ -193,7 +188,5 @@ export async function DELETE(req: Request, { params }: { params: Promise<{ slug:
     return NextResponse.json({ message: 'Deleted successfully', deleted: deletedRecord }, { status: 200 });
   } catch (error: any) {
     return NextResponse.json({ error: error.message }, { status: 500 });
-  } finally {
-    await prisma.$disconnect();
   }
 }

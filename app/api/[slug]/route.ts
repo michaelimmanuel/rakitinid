@@ -1,11 +1,10 @@
 import { hideCost } from "@/lib/hide-cost";
 import { NextResponse } from 'next/server';
-import { PrismaClient } from '@prisma/client';
+import { prisma } from "@/lib/prisma";
 import { ObjectCannedACL, PutObjectCommand } from '@aws-sdk/client-s3';
 import s3 from '@/lib/s3'; // Import the S3 client
 import { randomUUID } from 'crypto';
 
-const prisma = new PrismaClient();
 
 type Slug = 'casing' | 'processor' | 'gpu' | 'motherboard' | 'psu' | 'ram' | 'storage' | 'fan' | 'accessories' | 'cooler' | 'socket_types' | 'monitor' ;
 
@@ -89,8 +88,6 @@ export async function POST(req: Request, { params }: { params: Promise<{ slug: s
   } catch (error: any) {
     console.error('Error in POST handler:', error);
     return NextResponse.json({ error: error.message || 'An error occurred' }, { status: 500 });
-  } finally {
-    await prisma.$disconnect();
   }
 }
 
@@ -122,8 +119,6 @@ export async function GET(req: Request, { params }: { params: Promise<{ slug: st
           return NextResponse.json(await hideCost(data), { status: 200 });
         } catch (error: any) {
           return NextResponse.json({ error: error.message }, { status: 500 });
-        } finally {
-          await prisma.$disconnect();
         }
       default:
         orderBy = { price: "asc" };
@@ -136,8 +131,6 @@ export async function GET(req: Request, { params }: { params: Promise<{ slug: st
     return NextResponse.json(await hideCost(data), { status: 200 });
   } catch (error: any) {
     return NextResponse.json({ error: error.message }, { status: 500 });
-  } finally {
-    await prisma.$disconnect();
   }
 }
 
