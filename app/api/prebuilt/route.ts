@@ -1,9 +1,8 @@
-import { PrismaClient } from "@prisma/client";
+import { prisma } from "@/lib/prisma";
 import { NextRequest, NextResponse } from "next/server";
 import { Upload } from "@aws-sdk/lib-storage"; // Import Upload utility from AWS SDK
 import s3 from "@/lib/s3"; // Ensure this is configured properly
 
-const prisma = new PrismaClient();
 
 export async function POST(req: Request) {
   try {

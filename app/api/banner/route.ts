@@ -1,4 +1,4 @@
-import { PrismaClient } from "@prisma/client";
+import { prisma } from "@/lib/prisma";
 import { NextResponse } from "next/server";
 import { NextRequest } from "next/server";
 import { revalidatePath } from 'next/cache';
@@ -6,7 +6,6 @@ import { ObjectCannedACL, PutObjectCommand } from '@aws-sdk/client-s3';
 import s3 from '@/lib/s3'; // Import the S3 client
 import { randomUUID } from 'crypto';
 
-const prisma = new PrismaClient();
 
 export async function GET(req: NextRequest) {
     try {

@@ -1,11 +1,10 @@
-import { PrismaClient } from '@prisma/client';
+import { prisma } from "@/lib/prisma";
 import s3 from '@/lib/s3';
 import { Upload } from "@aws-sdk/lib-storage"; 
 import { DeleteObjectCommand } from '@aws-sdk/client-s3'; // Import DeleteObjectCommand
 
 import { NextRequest, NextResponse } from 'next/server';
 
-const prisma = new PrismaClient();
 
 async function del(filename: string) {
   try {

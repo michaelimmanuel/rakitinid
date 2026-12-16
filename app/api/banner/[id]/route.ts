@@ -1,11 +1,10 @@
-import { PrismaClient } from "@prisma/client";
+import { prisma } from "@/lib/prisma";
 import { NextResponse } from "next/server";
 import { NextRequest } from "next/server";
 import { del } from "@vercel/blob";
 
 
 export async function DELETE(req: NextRequest,  { params }: { params: Promise<{ id : string }> }) {
-    const prisma = new PrismaClient();
     const id = (await params).id;
 
     try {

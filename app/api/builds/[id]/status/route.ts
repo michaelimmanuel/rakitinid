@@ -1,8 +1,7 @@
 import { NextResponse } from 'next/server';
-import { PrismaClient } from '@prisma/client'
+import { prisma } from "@/lib/prisma";
 import { parse } from 'path';
 
-const prisma = new PrismaClient();
 
 
 // get id from the link

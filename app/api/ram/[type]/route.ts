@@ -1,10 +1,9 @@
 import { hideCost } from "@/lib/hide-cost";
 import { NextResponse } from 'next/server';
-import { PrismaClient } from '@prisma/client';
+import { prisma } from "@/lib/prisma";
 
 
 export async function GET(req: Request, { params }: { params: Promise<{ type: string }> }) {
-  const prisma = new PrismaClient();
   const { type } = await params;
  
   try {
@@ -17,7 +16,5 @@ export async function GET(req: Request, { params }: { params: Promise<{ type: st
     return NextResponse.json(await hideCost(ram), { status: 200 });
   } catch (error: any) {
     return NextResponse.json({ error: error.message }, { status: 500 });
-  } finally {
-    await prisma.$disconnect();
   }
 }
