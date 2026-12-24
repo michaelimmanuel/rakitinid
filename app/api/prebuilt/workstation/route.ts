@@ -13,7 +13,12 @@ export async function GET(req: NextRequest) {
         },
     });
 
-    return NextResponse.json(prebuilts, { status: 200 });
+    // Let Vercel's cache answer repeat visits for a minute, so the home page
+    // and crawlers don't open a database connection on every request.
+    return NextResponse.json(prebuilts, {
+      status: 200,
+      headers: { "Cache-Control": "public, s-maxage=60, stale-while-revalidate=300" },
+    });
   } catch (error) {
     console.error("Error fetching prebuilts:", error);
     return NextResponse.json({ error: "Internal server error" }, { status: 500 });
