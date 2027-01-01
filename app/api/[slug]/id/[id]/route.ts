@@ -1,12 +1,7 @@
 import { hideCost } from "@/lib/hide-cost";
 import { prisma } from "@/lib/prisma";
 import { NextResponse } from 'next/server';
-import { S3Client, PutObjectCommand, DeleteObjectCommand} from '@aws-sdk/client-s3';
-import { Upload } from '@aws-sdk/lib-storage'; // Import Upload utility from AWS SDK
-import fs from 'fs'; // for file handling
-import path from 'path';
-
-import s3 from '@/lib/s3';
+import { uploadImage, deleteImage } from '@/lib/storage';
 type Slug = 'casing' | 'processor' | 'gpu' | 'motherboard' | 'psu' | 'ram' | 'storage' | 'fan' | 'accessories' | 'cooler' | 'monitor';
 
 
@@ -41,30 +36,12 @@ export async function PUT(req: Request, { params }: { params: Promise<{ slug: st
 
     for (const [key, value] of formData.entries()) {
       if (key === 'image' && value instanceof File) {
-        const ext = value.name.split('.').pop();
-        const fileName = `${slug}-${id}.${ext}`;
-        
-        // Upload image to S3
         try {
-          const upload = new Upload({
-            client: s3,
-            params: {
-              Bucket: process.env.DO_SPACES_BUCKET!,
-              Key: fileName,
-              Body: value.stream(),
-              ContentType: value.type,
-              ACL: 'public-read',
-            },
-          });
-        
-          await upload.done(); // DigitalOcean Spaces doesn't return `Location`
-        
- 
-          imageUrl = `https://${process.env.DO_SPACES_BUCKET}.${process.env.DO_SPACES_ENDPOINT}/${fileName}`;
-          fields.image = imageUrl; // Save this URL in the database
+          imageUrl = await uploadImage(value, `${slug}-${id}`);
+          fields.image = imageUrl;
         } catch (uploadError) {
           console.error('Error during file upload:', uploadError);
-          return NextResponse.json({ error: 'Error uploading file to S3' }, { status: 500 });
+          return NextResponse.json({ error: 'Error uploading image' }, { status: 500 });
         }
       } else {
         fields[key] = value;
@@ -118,29 +95,6 @@ export async function PUT(req: Request, { params }: { params: Promise<{ slug: st
 }
 
 
-// Helper function to delete a file from S3
-const deleteFromS3 = async (fileName: string) => {
-  const bucket = process.env.DO_SPACES_BUCKET;
-
-  if (!bucket) {
-    console.error("❌ Error: DO_SPACES_BUCKET is not defined");
-    return;
-  }
-
-  const command = new DeleteObjectCommand({
-    Bucket: bucket,
-    Key: fileName,
-  });
-
-  try {
-    await s3.send(command);
-    console.log(`✅ File deleted from S3: ${fileName}`);
-  } catch (error: any) {
-    console.error("❌ Error deleting from S3:", error.message);
-  }
-};
-
-
 // GET handler: Fetch data by slug and ID
 export async function GET(req: Request, { params }: { params: Promise<{ slug: string; id: string }> }) {
   const { slug, id } = (await params) as { slug: Slug; id: string };
@@ -158,7 +112,7 @@ export async function GET(req: Request, { params }: { params: Promise<{ slug: st
 }
 
 
-// DELETE handler: Delete data and associated file from S3
+// DELETE handler: Delete data and its image
 export async function DELETE(req: Request, { params }: { params: Promise<{ slug: string; id: string }> }) {
   const { slug, id } = (await params) as { slug: Slug; id: string };
 
@@ -173,13 +127,7 @@ export async function DELETE(req: Request, { params }: { params: Promise<{ slug:
       return NextResponse.json({ error: 'Record not found' }, { status: 404 });
     }
 
-    if (record.image) {
-      // Delete the file from S3
-      const fileName = record.image.split('/').pop();
-      if (fileName) {
-        await deleteFromS3( fileName); // Adjust with your bucket name
-      }
-    }
+    await deleteImage(record.image);
 
     const deletedRecord = await db.delete({
       where: { id: parseInt(id) },

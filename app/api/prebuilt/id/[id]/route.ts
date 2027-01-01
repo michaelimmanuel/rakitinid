@@ -1,23 +1,7 @@
 import { prisma } from "@/lib/prisma";
-import s3 from '@/lib/s3';
-import { Upload } from "@aws-sdk/lib-storage"; 
-import { DeleteObjectCommand } from '@aws-sdk/client-s3'; // Import DeleteObjectCommand
+import { uploadImage, deleteImage } from '@/lib/storage';
 
 import { NextRequest, NextResponse } from 'next/server';
-
-
-async function del(filename: string) {
-  try {
-    const command = new DeleteObjectCommand({
-      Bucket: 'rakitin-space', // your S3 bucket name
-      Key: filename, // the filename or path you want to delete
-    });
-
-    await s3.send(command); // send the delete command to S3
-  } catch (error) {
-    console.error("Error deleting object from S3:", error);
-  }
-}
 
 export async function PUT(req: NextRequest, { params }: { params: Promise<{ id: string }> }) {
     const { id } = await params;
@@ -28,39 +12,9 @@ export async function PUT(req: NextRequest, { params }: { params: Promise<{ id: 
     for (const [key, value] of formData.entries()) {
 
         if (key === 'image' && value instanceof File) {
-            const ext = value.name.split('.').pop();
-            const fileName = `prebuilt-${id}.${ext}`;
-            
-            // Upload file to s3
-            const upload = new Upload({
-                client: s3,
-                params: {
-                    Bucket: 'rakitin-space',
-                    Key: fileName,
-                    Body: value.stream(),
-                    ContentType: value.type,
-                    ACL: 'public-read',
-                },
-            });
-            
-            fields.image = (await upload.done()).Location; // Save S3 URL in database
+            fields.image = await uploadImage(value, `prebuilt-${id}`);
         } else if (key === 'coverImage' && value instanceof File) {
-            const ext = value.name.split('.').pop();
-            const fileName = `prebuilt-cover-${id}.${ext}`;
-            
-            // Upload file to s3 for cover image
-            const upload = new Upload({
-                client: s3,
-                params: {
-                    Bucket: 'rakitin-space',
-                    Key: fileName,
-                    Body: value.stream(),
-                    ContentType: value.type,
-                    ACL: 'public-read',
-                },
-            });
-
-            fields.coverImage = (await upload.done()).Location; // Save S3 URL for cover image in database
+            fields.coverImage = await uploadImage(value, `prebuilt-cover-${id}`);
         } else {
             fields[key] = value;
         }
@@ -94,15 +48,8 @@ export async function DELETE(req: NextRequest, { params }: { params: Promise<{ i
     return NextResponse.json({ error: 'Prebuilt not found' }, { status: 404 });
   }
 
-  if (prebuilt.image) {
-    const image = prebuilt.image.split('/').pop();
-    await del(image!); // Delete image from S3
-  }
-
-  if (prebuilt.coverImage) {
-    const coverImage = prebuilt.coverImage.split('/').pop();
-    await del(coverImage!); // Delete cover image from S3
-  }
+  await deleteImage(prebuilt.image);
+  await deleteImage(prebuilt.coverImage);
   await prisma.prebuilt.delete({
     where: { id: parseInt(id) },
   });

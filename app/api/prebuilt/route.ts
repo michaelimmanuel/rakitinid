@@ -1,7 +1,6 @@
 import { prisma } from "@/lib/prisma";
 import { NextRequest, NextResponse } from "next/server";
-import { Upload } from "@aws-sdk/lib-storage"; // Import Upload utility from AWS SDK
-import s3 from "@/lib/s3"; // Ensure this is configured properly
+import { uploadImage } from "@/lib/storage";
 
 
 export async function POST(req: Request) {
@@ -11,28 +10,12 @@ export async function POST(req: Request) {
 
     for (const [key, value] of formData.entries()) {
       if (value instanceof File) {
-        const ext = value.name.split(".").pop();
-        const fileName = `prebuilt-${Date.now()}.${ext}`;
-        const bucketName = "rakitin-space"; // Update with your actual bucket name
-
         try {
-          const upload = new Upload({
-            client: s3,
-            params: {
-              Bucket: bucketName,
-              Key: fileName,
-              Body: value.stream(),
-              ContentType: value.type,
-              ACL: "public-read",
-            },
-          });
-
-          const result = await upload.done();
-          fields[key] = result.Location; // Save S3 URL in database
+          fields[key] = await uploadImage(value, key === "coverImage" ? "prebuilt-cover" : "prebuilt");
         } catch (uploadError) {
-          console.error(`Error uploading ${key} to S3:`, uploadError);
+          console.error(`Error uploading ${key}:`, uploadError);
           return NextResponse.json(
-            { error: `Error uploading ${key} to S3` },
+            { error: `Error uploading ${key}` },
             { status: 500 }
           );
         }

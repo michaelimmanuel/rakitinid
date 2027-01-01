@@ -1,7 +1,7 @@
 import { prisma } from "@/lib/prisma";
 import { NextResponse } from "next/server";
 import { NextRequest } from "next/server";
-import { del } from "@vercel/blob";
+import { deleteImage } from "@/lib/storage";
 
 
 export async function DELETE(req: NextRequest,  { params }: { params: Promise<{ id : string }> }) {
@@ -21,10 +21,8 @@ export async function DELETE(req: NextRequest,  { params }: { params: Promise<{ 
             return NextResponse.json({ error: 'Banner not found.' }, { status: 404 });
         }
 
-        const url = new URL(oldBanner.src);
-        const key = url.pathname.substr(1);
-
-        await del(key);
+        await deleteImage(oldBanner.src);
+        await deleteImage(oldBanner.src_mobile);
 
 
 
