@@ -1,9 +1,7 @@
 import { hideCost } from "@/lib/hide-cost";
 import { NextResponse } from 'next/server';
 import { prisma } from "@/lib/prisma";
-import { ObjectCannedACL, PutObjectCommand } from '@aws-sdk/client-s3';
-import s3 from '@/lib/s3'; // Import the S3 client
-import { randomUUID } from 'crypto';
+import { uploadImage } from '@/lib/storage';
 
 
 type Slug = 'casing' | 'processor' | 'gpu' | 'motherboard' | 'psu' | 'ram' | 'storage' | 'fan' | 'accessories' | 'cooler' | 'socket_types' | 'monitor' ;
@@ -37,28 +35,7 @@ export async function POST(req: Request, { params }: { params: Promise<{ slug: s
 
     for (const [key, value] of formData.entries()) {
       if (key === 'image' && value instanceof File) {
-        const ext = value.name.split('.').pop();
-        const fileName = `${slug}-${randomUUID()}.${ext}`;
-
-        // Convert ArrayBuffer to Buffer (Fixes the error)
-        const arrayBuffer = await value.arrayBuffer();
-        const buffer = Buffer.from(arrayBuffer);
-
-        // Upload to DigitalOcean Spaces (S3)
-        const uploadParams = {
-          Bucket: process.env.DO_SPACES_BUCKET!,
-          Key: fileName,
-          Body: buffer, // Fix: Using Buffer
-          ContentType: value.type,
-          ACL: 'public-read' as ObjectCannedACL,
-        };
-
-        await s3.send(new PutObjectCommand(uploadParams));
-
-        // Store the file URL in the database
-        fields.image = `https://${process.env.DO_SPACES_BUCKET}.${process.env.DO_SPACES_ENDPOINT}/${fileName}`;
-
-
+        fields.image = await uploadImage(value, slug);
       } else {
         fields[key] = value;
       }

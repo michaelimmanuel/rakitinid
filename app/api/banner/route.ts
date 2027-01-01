@@ -2,9 +2,7 @@ import { prisma } from "@/lib/prisma";
 import { NextResponse } from "next/server";
 import { NextRequest } from "next/server";
 import { revalidatePath } from 'next/cache';
-import { ObjectCannedACL, PutObjectCommand } from '@aws-sdk/client-s3';
-import s3 from '@/lib/s3'; // Import the S3 client
-import { randomUUID } from 'crypto';
+import { uploadImage } from '@/lib/storage';
 
 
 export async function GET(req: NextRequest) {
@@ -32,26 +30,6 @@ export async function POST(req: NextRequest) {
     }
 
     try {
-        const uploadImage = async (imageFile: File, prefix: string) => {
-            const ext = imageFile.name.split('.').pop();
-            const fileName = `${prefix}-${randomUUID()}.${ext}`;
-            const arrayBuffer = await imageFile.arrayBuffer();
-            const buffer = Buffer.from(arrayBuffer);
-
-            const uploadParams = {
-                Bucket: process.env.DO_SPACES_BUCKET!,
-                Key: fileName,
-                Body: buffer,
-                ContentType: imageFile.type || "application/octet-stream",
-                ACL: 'public-read' as ObjectCannedACL,
-            };
-
-            const command = new PutObjectCommand(uploadParams);
-            await s3.send(command);
-
-            return `https://${process.env.DO_SPACES_BUCKET}.${process.env.DO_SPACES_ENDPOINT}/${fileName}`;
-        };
-
         const desktopUrl = await uploadImage(desktopImage, 'banner-desktop');
         const mobileUrl = await uploadImage(mobileImage, 'banner-mobile');
 

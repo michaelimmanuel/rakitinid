@@ -1,9 +1,7 @@
 import { hideCost } from "@/lib/hide-cost";
 import { NextResponse } from 'next/server';
 import { prisma } from "@/lib/prisma";
-import { ObjectCannedACL, PutObjectCommand } from '@aws-sdk/client-s3';
-import s3 from '@/lib/s3'; // Import the S3 client
-import { randomUUID } from 'crypto';
+import { uploadImage } from '@/lib/storage';
 
 
 export async function GET(req: Request) {
@@ -35,26 +33,7 @@ export async function POST(req: Request) {
 
     for (const [key, value] of formData.entries()) {
       if (key === 'image' && value instanceof File) {
-        const ext = value.name.split('.').pop();
-        const fileName = `processor-${randomUUID()}.${ext}`;
-
-        // Convert File to Buffer
-        const arrayBuffer = await value.arrayBuffer();
-        const buffer = Buffer.from(arrayBuffer);
-
-        // Upload to DigitalOcean Spaces (S3)
-        const uploadParams = {
-          Bucket: process.env.DO_SPACES_BUCKET!,
-          Key: fileName,
-          Body: buffer,
-          ContentType: value.type,
-          ACL: 'public-read' as ObjectCannedACL,
-        };
-
-        await s3.send(new PutObjectCommand(uploadParams));
-
-        // Store file URL in the database
-        fields.image = `https://${process.env.DO_SPACES_BUCKET}.${process.env.DO_SPACES_ENDPOINT}/${fileName}`;
+        fields.image = await uploadImage(value, 'processor');
       } else {
         fields[key] = value;
       }
